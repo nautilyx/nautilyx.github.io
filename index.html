@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="NAUTILYX">
+<meta property="og:description" content="Find it. Block it. Prove it. Sovereign security for Indian banks, brokers and insurers.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Cpath d='M11.2 17.5C7 15 6.4 8 10.6 4.1 15 0 23.5 1.6 27 8.4c3.2 6.3.4 15.6-6 19.1C15.6 30.6 8 30.2 3.5 28' fill='none' stroke='%237FF0D2' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>NAUTILYX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="NAUTILYX finds the weak points in your apps, blocks them once you approve, re-tests every fix and gives your auditor signed proof. Built for SEBI, RBI, IRDAI, CERT-In and DPDP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: calm, professional OLED black. Near-black cards with hairline edges, one restrained mint accent,
+   pearl colour only inside the nautilus shell (the signature). Motion is kept for the hero demo and hover. */
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --card: #0A0A0B;
+  --card-2: #111113;
+  --card-3: #17171A;
+  --line: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .14);
+  --line-3: rgba(255, 255, 255, .24);
+  --ink: #F5F5F7;
+  --ink-2: #A1A1A6;
+  --ink-3: #86868B;
+  --accent: #9DEBE0;
+  --mint: #7FF0D2;
+  --pink: #FF9EC7;
+  --ice: #9CC3FF;
+  --gold: #FFD58A;
+  --crit: #FF6B5E;
+  --warn: #FFC15A;
+  --ok: #5EE3A1;
+  --glow: rgba(127, 240, 210, .6);
+  --glow-soft: rgba(127, 240, 210, .16);
+  --nacre: linear-gradient(90deg, #FF9EC7, #FFD58A, #7FF0D2, #9CC3FF, #FF9EC7);
+  --glass: rgba(16, 16, 19, .66);
+  --shadow: rgba(0, 0, 0, .8);
+  --blob-a: rgba(127, 240, 210, .10);
+  --blob-b: rgba(156, 195, 255, .10);
+  --blob-c: rgba(255, 158, 199, .07);
+  --blob-d: rgba(255, 213, 138, .05);
+
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-ui: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-hero: clamp(2.75rem, 1.5rem + 4.4vw, 5rem);
+  --fs-h2: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem);
+  --fs-lead: clamp(1.0625rem, 1rem + .35vw, 1.3125rem);
+  --r-xl: 30px;
+  --r-lg: 24px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+  isolation: isolate;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+img, svg, canvas { max-width: 100%; }
+a { color: inherit; }
+p { margin: 0; }
+::selection { background: rgba(127, 240, 210, .3); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+
+/* Drifting colour glow behind the page */
+.ocean { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ocean span { position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%; will-change: transform; animation: drift 44s ease-in-out infinite alternate; }
+.ocean span:nth-child(1) { background: radial-gradient(closest-side, var(--blob-a), transparent); top: -24vmax; right: -14vmax; }
+.ocean span:nth-child(2) { background: radial-gradient(closest-side, var(--blob-b), transparent); top: 30vh; left: -26vmax; animation-duration: 52s; }
+.ocean span:nth-child(3) { background: radial-gradient(closest-side, var(--blob-c), transparent); bottom: -30vmax; right: 4vmax; animation-duration: 60s; }
+.ocean span:nth-child(4) { background: radial-gradient(closest-side, var(--blob-d), transparent); top: 50vh; left: 40vw; width: 40vmax; height: 40vmax; animation-duration: 66s; }
+@keyframes drift { to { transform: translate3d(-6vmax, 5vmax, 0) scale(1.1); } }
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%; max-width: 1200px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+.section { padding-block: clamp(56px, 7vw, 100px); position: relative; }
+.section-head { max-width: 800px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 500 .78rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--mint); }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-weight: 600; font-size: var(--fs-hero); line-height: 1; letter-spacing: -0.045em; margin-top: 22px; }
+h2 { font-weight: 600; font-size: var(--fs-h2); line-height: 1.06; letter-spacing: -0.035em; margin-top: 16px; }
+h2 .dim { color: var(--ink-3); }
+h3 { font: 600 1.125rem/1.35 var(--font-ui); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.lead { font-size: var(--fs-lead); color: var(--ink-2); line-height: 1.5; margin-top: 20px; max-width: 58ch; }
+.note { margin-top: 18px; font-size: .875rem; color: var(--ink-3); }
+.iri-text {
+  background: var(--nacre); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 9s linear infinite;
+}
+@keyframes sheen { to { background-position: -200% 0; } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: 0 1.4rem; border-radius: 999px; border: 0; cursor: pointer;
+  font: 600 1rem/1 var(--font-ui); text-decoration: none; white-space: nowrap;
+  transition: transform .35s var(--ease), background-color .25s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn-primary { background: var(--ink); color: #000; }
+.btn-primary:hover { background: #DCDCE0; }
+.btn-ghost { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .09); }
+.btn-sm { min-height: 40px; padding: 0 1rem; font-size: .9375rem; }
+.btn-quiet { background: none; border: 0; color: var(--accent); font: 600 .875rem/1 var(--font-ui); min-height: 44px; padding: 0 .25rem; text-decoration: none; display: inline-flex; align-items: center; }
+.btn-quiet:hover { text-decoration: underline; text-underline-offset: 4px; }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 16px; border-radius: 12px; background: var(--ink); color: #000; font-weight: 600; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+
+/* ---------- Glass (only for floating controls) ---------- */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 0 0 1px var(--line-2), inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px -20px var(--shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: #111113; } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #111113; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ---------- Cards: near-black, hairline edge, spotlight that follows the pointer ---------- */
+.card {
+  position: relative; isolation: isolate; overflow: hidden; min-width: 0;
+  background: var(--card); border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform .5s var(--ease), box-shadow .3s ease, background-color .3s ease;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 3; pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .3), rgba(255, 255, 255, .06) 30%, transparent 55%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .4s ease;
+}
+.card::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .035), transparent 45%);
+  opacity: 0; transition: opacity .4s ease;
+}
+.card > * { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line-2); background: var(--card-2); }
+  .card:hover::before, .card:hover::after { opacity: 1; }
+}
+/* Featured cards: a pearl edge that slowly turns while on screen */
+.iri {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              conic-gradient(from var(--ang), #FF9EC7, #FFD58A, #7FF0D2, #9CC3FF, #FF9EC7) border-box;
+  box-shadow: 0 40px 100px -50px var(--glow);
+}
+.iri.is-in { animation: turn 8s linear infinite; }
+@keyframes turn { to { --ang: 360deg; } }
+@media (hover: hover) and (pointer: fine) {
+  .iri:hover { background: linear-gradient(var(--card-2), var(--card-2)) padding-box, conic-gradient(from var(--ang), #FF9EC7, #FFD58A, #7FF0D2, #9CC3FF, #FF9EC7) border-box; }
+}
+
+/* One gentle reveal for section headings only, from a visible resting state. */
+@supports (animation-timeline: view()) {
+  .section-head.rv, .split > .rv:first-child { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  @keyframes rise { from { opacity: .55; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
+}
+
+/* ---------- Nav ---------- */
+.nav-wrap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; padding-top: 12px; }
+.nav { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 999px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 1rem/1 var(--font-display); letter-spacing: .2em; min-height: 44px; }
+.brand svg { width: 28px; height: 28px; flex: none; color: var(--mint); }
+.nav-links { display: flex; gap: 2px; list-style: none; margin: 0 auto; padding: 0; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: .9375rem; transition: color .2s, background-color .2s; }
+.nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, .07); }
+.nav-menu { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; align-items: center; justify-content: center; color: var(--ink); background: transparent; }
+.nav-menu svg { width: 22px; height: 22px; }
+.menu { margin-top: 8px; border-radius: 26px; padding: 8px; display: grid; gap: 2px; transform-origin: top center; animation: drop .35s var(--ease); }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+.menu a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 18px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.menu a:hover { background: rgba(255, 255, 255, .07); }
+.menu .btn { margin-top: 6px; color: #000; }
+@media (max-width: 900px) { .nav-links { display: none; } .nav-menu { display: inline-flex; } .nav { justify-content: space-between; } .nav-cta { margin-left: auto; } }
+@media (max-width: 520px) { .nav-cta { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding-block: clamp(36px, 6vw, 88px) clamp(48px, 6vw, 88px); }
+.hero::before {
+  content: ""; position: absolute; inset: -80px 0 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 60% 35%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 60% 35%, #000 20%, transparent 75%);
+}
+.hero-grid { display: grid; gap: clamp(36px, 5vw, 72px); align-items: center; }
+@media (min-width: 980px) { .hero-grid { grid-template-columns: 1fr 1fr; } }
+.hero-copy { min-width: 0; }
+.hero-grid { position: relative; }
+h1 .ln { display: block; }
+.load > * { animation: up 1s var(--ease) both; }
+.load > :nth-child(2) { animation-delay: .08s; }
+.load > :nth-child(3) { animation-delay: .16s; }
+.load > :nth-child(4) { animation-delay: .24s; }
+.load > :nth-child(5) { animation-delay: .32s; }
+@keyframes up { from { transform: translateY(20px); } }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero-proof { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.hero-proof div { display: grid; gap: 4px; }
+.hero-proof b { font: 600 1.5rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hero-proof span { font-size: .8125rem; color: var(--ink-3); }
+
+.stage { position: relative; width: 100%; max-width: 600px; margin-inline: auto; min-width: 0; animation: up 1.2s var(--ease) .2s both; }
+.shell-box { position: relative; aspect-ratio: 1 / 1; width: 100%; }
+.shell-box::before {
+  content: ""; position: absolute; inset: 6%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(127, 240, 210, .16), rgba(156, 195, 255, .08) 55%, transparent);
+  animation: breathe 7s ease-in-out infinite;
+}
+@keyframes breathe { 50% { transform: scale(1.06); opacity: .75; } }
+.shell-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.live { position: relative; z-index: 2; margin-top: -21%; width: min(380px, 94%); border-radius: 26px; padding: 16px 18px 18px; overflow: hidden; }
+.live-body { display: grid; gap: 8px; transition: opacity .2s ease, transform .2s ease; }
+.live.swap .live-body { opacity: 0; transform: translateY(6px); }
+.live-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.live-icon { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; background: rgba(127, 240, 210, .12); color: var(--mint); }
+.live-icon svg { width: 18px; height: 18px; }
+.live-label { flex: 1; min-width: 0; font-size: .8125rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-title { font-size: 1.0625rem; font-weight: 650; line-height: 1.3; }
+.live-detail { font: 500 .8125rem/1.4 var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.live-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
+.live-bar i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--nacre); }
+.live-bar.run i { animation: fill 3.6s linear forwards; }
+@keyframes fill { to { transform: scaleX(1); } }
+
+.pill { --tone: var(--accent); display: inline-flex; align-items: center; gap: 6px; flex: none; font: 650 .75rem/1 var(--font-ui); letter-spacing: .02em; padding: 6px 10px; border-radius: 999px; color: var(--tone); background: color-mix(in srgb, var(--tone) 15%, transparent); }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill[data-tone="crit"] { --tone: var(--crit); }
+.pill[data-tone="warn"] { --tone: var(--warn); }
+.pill[data-tone="ok"] { --tone: var(--ok); }
+.pill[data-tone="mute"] { --tone: var(--ink-3); }
+
+.seg-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; }
+.seg { display: flex; gap: 2px; padding: 4px; border-radius: 999px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg [role="tab"] { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; flex: none; background: transparent; color: var(--ink-2); font: 600 .9375rem/1 var(--font-ui); transition: background-color .25s ease, color .25s ease; }
+.seg [role="tab"]:hover { color: var(--ink); }
+.seg [role="tab"][aria-selected="true"] { background: var(--ink); color: #000; }
+.round { width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; flex: none; display: grid; place-items: center; color: var(--ink); }
+.round svg { width: 18px; height: 18px; }
+.sample-note { text-align: center; margin-top: 10px; font-size: .8125rem; color: var(--ink-3); }
+@media (max-width: 480px) {
+  .seg [role="tab"] { padding: 0 10px; font-size: .875rem; }
+  .seg-row { gap: 6px; }
+  .seg-row .round { width: 44px; height: 44px; }
+}
+
+/* ---------- Built-for strip: label plus scrolling rules ---------- */
+.trust { border-block: 1px solid var(--line); }
+.trust-row { display: flex; align-items: center; gap: 24px; padding-block: 24px; }
+.trust p { flex: none; font: 500 .78rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.marquee { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee ul { display: flex; align-items: center; gap: 44px; padding: 0 22px; margin: 0; list-style: none; }
+.marquee li { display: flex; align-items: center; gap: 44px; font: 600 1.125rem/1 var(--font-display); letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; }
+.marquee li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Why now: three facts ---------- */
+.facts { display: grid; margin-top: 48px; border-top: 1px solid var(--line-2); }
+.fact { padding: 28px 0; display: grid; gap: 10px; align-content: start; border-bottom: 1px solid var(--line); }
+.fact b { font: 600 clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem)/1 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.fact p { color: var(--ink-2); max-width: 30ch; }
+@media (min-width: 760px) {
+  .facts { grid-template-columns: repeat(3, 1fr); }
+  .fact { border-bottom: 0; padding-right: 28px; }
+  .fact + .fact { padding-left: 28px; border-left: 1px solid var(--line); }
+}
+.more { margin-top: 22px; gap: 6px; }
+.more svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.more:hover svg { transform: translateX(3px); }
+
+/* ---------- Product tour ---------- */
+.tour { margin-top: 48px; }
+.tour-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.tour-tabs [role="tab"] {
+  position: relative; display: grid; gap: 6px; align-content: start; min-width: 0;
+  padding: 22px 20px 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.tour-tabs [role="tab"]::before {
+  content: ""; position: absolute; left: 0; right: 20px; top: -1px; height: 2px; border-radius: 2px;
+  background: transparent; transition: background-color .3s ease;
+}
+.tour-tabs [role="tab"][aria-selected="true"]::before { background: var(--mint); }
+.tt-step { font: 500 .72rem/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.tt-name { font: 600 1.375rem/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink-3); transition: color .25s ease; }
+.tt-kind { font-size: .875rem; color: var(--ink-3); }
+.tour-tabs [role="tab"]:hover .tt-name, .tour-tabs [aria-selected="true"] .tt-name { color: var(--ink); }
+.tour-tabs [aria-selected="true"] .tt-kind { color: var(--ink-2); }
+@media (max-width: 760px) {
+  .tt-step, .tt-kind { display: none; }
+  .tour-tabs [role="tab"] { padding: 16px 8px 0 0; }
+  .tour-tabs [role="tab"]::before { right: 8px; }
+  .tt-name { font-size: 1.125rem; }
+}
+.tour-panel { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; padding-top: clamp(28px, 4vw, 48px); animation: fadein .35s var(--ease); }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } }
+@media (min-width: 980px) { .tour-panel { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); } }
+.tp-copy { min-width: 0; }
+.tp-copy h3 { font: 600 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.15 var(--font-display); letter-spacing: -0.03em; }
+.tp-copy > p { color: var(--ink-2); margin-top: 14px; }
+.tp-copy .feat { margin-top: 22px; }
+.tp-ships { margin-top: 22px !important; font: 500 .78rem/1.5 var(--font-mono) !important; color: var(--accent) !important; }
+.feat { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.feat li { position: relative; padding-left: 20px; color: var(--ink-2); font-size: .975rem; }
+.feat li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 2px; background: rgba(127, 240, 210, .7); }
+
+/* Console window (product preview) */
+.window {
+  margin: 0; min-width: 0; overflow: hidden; border-radius: 20px; background: #070708;
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 50px 100px -50px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .6);
+}
+.win-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #0C0C0E; border-bottom: 1px solid var(--line); }
+.crumb { min-width: 0; font: 500 .8125rem/1.2 var(--font-mono); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb i { font-style: normal; color: #4A4A4F; margin: 0 6px; }
+.crumb b { color: var(--ink); font-weight: 500; }
+.win-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.win-sum div { padding: 16px; display: grid; gap: 4px; min-width: 0; }
+.win-sum div + div { border-left: 1px solid var(--line); }
+.win-sum b { font: 600 1.375rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.win-sum span { font-size: .78rem; color: var(--ink-3); }
+.wt { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.wt th { text-align: left; font: 500 .7rem/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); padding: 12px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.wt td { padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; }
+.wt tbody tr:last-child td { border-bottom: 0; }
+.wt .m { font-family: var(--font-mono); font-size: .8rem; color: var(--ink); overflow-wrap: anywhere; }
+.cc { --tone: var(--warn); display: inline-block; font: 600 .72rem/1 var(--font-mono); padding: 5px 7px; border-radius: 6px; color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, transparent); }
+.cc[data-tone="ok"] { --tone: var(--ok); }
+.cc[data-tone="crit"] { --tone: var(--crit); }
+.cc[data-tone="mute"] { --tone: var(--ink-3); }
+.approve {
+  margin: 4px 16px 16px; padding: 14px 16px; border-radius: 14px; background: var(--card-2);
+  box-shadow: inset 0 0 0 1px rgba(127, 240, 210, .25); display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
+}
+.approve b { display: block; font: 500 .8125rem/1.4 var(--font-mono); color: var(--ink); }
+.approve span { font-size: .8125rem; color: var(--ink-3); }
+.win-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--line); font: 500 .72rem/1.3 var(--font-mono); color: var(--ink-3); }
+@media (max-width: 640px) {
+  .hide-s { display: none; }
+  .wt th, .wt td { padding: 10px 12px; }
+  .win-sum div { padding: 12px; }
+}
+
+/* One platform strip */
+.core-strip { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 18px; align-items: center; }
+@media (min-width: 900px) { .core-strip { grid-template-columns: 1.3fr 1fr; } }
+.core-strip p { color: var(--ink-2); }
+.core-strip strong { color: var(--ink); font-weight: 600; }
+.core-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.core-chips span { font: 500 .8125rem/1 var(--font-mono); padding: 9px 12px; border-radius: 999px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+
+/* ---------- Coverage table ---------- */
+.table-wrap { margin-top: 44px; border-top: 1px solid var(--line-2); }
+.cov { width: 100%; border-collapse: collapse; }
+.cov th { text-align: left; font: 500 .72rem/1.2 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); padding: 16px 16px 14px 0; border-bottom: 1px solid var(--line); }
+.cov td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); font-size: .975rem; }
+.cov td:first-child { width: 24%; color: var(--ink); font-weight: 600; }
+.cov td:nth-child(2) { width: 22%; color: var(--ink-3); font-size: .9rem; }
+.cov td:last-child { width: 20%; padding-right: 0; }
+.cov tbody tr { transition: background-color .2s ease; }
+.cov tbody tr:hover { background: rgba(255, 255, 255, .02); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 500 .75rem/1 var(--font-mono); padding: 7px 10px; border-radius: 999px; background: rgba(157, 235, 224, .1); color: var(--accent); white-space: nowrap; }
+@media (max-width: 760px) {
+  .cov thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cov, .cov tbody, .cov tr, .cov td { display: block; width: auto !important; }
+  .cov tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .cov td { border: 0; padding: 0; }
+  .cov td + td { margin-top: 6px; }
+  .cov td:last-child { margin-top: 12px; }
+}
+
+/* ---------- Product stories ---------- */
+.stories { display: grid; gap: 16px; margin-top: 52px; }
+@media (min-width: 900px) { .stories { grid-template-columns: 1fr 1fr; } .story-wide { grid-column: 1 / -1; } }
+.story { border-radius: var(--r-xl); padding: clamp(24px, 3.2vw, 40px); display: grid; gap: 26px; align-content: start; }
+@media (min-width: 980px) {
+  .story-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 48px; }
+  .story-wide.flip .story-copy { order: 2; }
+  .story-wide .story-foot { grid-column: 1 / -1; order: 3; }
+}
+.story-copy { display: grid; gap: 16px; min-width: 0; align-content: start; }
+.story-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 .78rem/1.3 var(--font-mono); letter-spacing: .03em; color: var(--ink-3); }
+.prod { font: 600 .8125rem/1 var(--font-ui); letter-spacing: 0; color: #000; background: var(--mint); padding: 6px 11px; border-radius: 999px; }
+.hook { font: 600 clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem)/1.12 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.story-copy > p { color: var(--ink-2); }
+.story-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 18px; border-block: 1px solid var(--line); }
+.story-stats b { display: block; font: 600 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.story-stats span { display: block; margin-top: 8px; font-size: .8125rem; line-height: 1.35; color: var(--ink-3); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font: 500 .78rem/1 var(--font-mono); padding: 8px 11px; border-radius: 999px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.story-foot { font-size: .8125rem; line-height: 1.5; color: var(--ink-3); }
+.proof-panel { margin: 0; min-width: 0; display: grid; gap: 22px; padding: clamp(18px, 2.4vw, 26px); border-radius: 20px; background: #050506; box-shadow: inset 0 0 0 1px var(--line-2); }
+.proof-panel figcaption b { display: block; font-weight: 600; }
+.proof-panel figcaption span { display: block; margin-top: 4px; font: 500 .75rem/1.45 var(--font-mono); color: var(--ink-3); }
+.bars { display: grid; gap: 10px; }
+.bars-title { font: 500 .72rem/1.2 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.bar-row { display: grid; grid-template-columns: minmax(96px, 9.5rem) minmax(0, 1fr) 4.4rem; align-items: center; gap: 12px; font-size: .875rem; }
+.bar-name { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { position: relative; height: 10px; overflow: hidden; }
+.bar-track i { position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 0 4px 4px 0; background: #5E5E64; transition: filter .2s ease; }
+.bar-row.us .bar-track i { background: var(--mint); }
+.bar-row.us .bar-name, .bar-row.us .bar-val { color: var(--ink); font-weight: 600; }
+.bar-val { text-align: right; font: 500 .8125rem/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.bar-row:hover .bar-track i { filter: brightness(1.3); }
+.panel-note { font-size: .875rem; color: var(--ink-2); padding: 12px 14px; border-radius: 12px; background: var(--card-2); }
+.mini-flows { list-style: none; margin: 0; padding: 16px; display: grid; gap: 12px; border-radius: 16px; background: #050506; box-shadow: inset 0 0 0 1px var(--line-2); }
+.mini-flows li { display: grid; grid-template-columns: minmax(0, 1fr) 56px 40px; align-items: center; gap: 12px; font: 500 .8125rem/1.2 var(--font-mono); color: var(--ink); }
+.mini-flows li > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-flows .arrow { position: relative; height: 1px; background: var(--line-3); }
+.mini-flows .arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 4px solid transparent; border-left: 7px solid var(--line-3); border-right: 0; }
+.mini-flows .cc { justify-self: start; }
+.mini-chain { display: flex; align-items: center; padding: 16px; border-radius: 16px; background: #050506; box-shadow: inset 0 0 0 1px var(--line-2); }
+.mini-chain > i { flex: 0 0 16px; height: 1px; background: var(--line-3); }
+.blk { flex: 1 1 0; min-width: 0; display: grid; gap: 4px; padding: 10px; border-radius: 12px; background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line-2); font: 500 .72rem/1.2 var(--font-mono); color: var(--ink-3); }
+.blk b { color: var(--ink); font-weight: 500; }
+.blk span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blk.on { box-shadow: inset 0 0 0 1px rgba(127, 240, 210, .55), 0 0 20px -8px var(--glow); }
+.blk.on b { color: var(--mint); }
+@media (max-width: 520px) {
+  .story-stats { grid-template-columns: 1fr 1fr; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .bar-name { white-space: normal; }
+  .bar-track { grid-column: 1 / -1; order: 3; }
+}
+
+/* ---------- Small product cards ---------- */
+.pcards { display: grid; gap: 16px; margin-top: 52px; }
+@media (min-width: 640px) { .pcards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .pcards { grid-template-columns: repeat(4, 1fr); } }
+.pcard { padding: 24px; display: flex; flex-direction: column; gap: 14px; min-height: 300px; cursor: pointer; }
+.pcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pcard-step { font: 500 .72rem/1.2 var(--font-mono); letter-spacing: .03em; color: var(--ink-3); text-align: right; }
+.pcard > .pcard-hook { position: static; font: 600 1.25rem/1.25 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+.pcard-open { all: unset; cursor: pointer; }
+.pcard-open::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.pcard:has(.pcard-open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pcard-text { color: var(--ink-2); font-size: .9375rem; }
+.pcard-stat { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.pcard-stat b { display: block; font: 600 1.75rem/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.pcard-stat span { display: block; margin-top: 6px; font-size: .8125rem; color: var(--ink-3); }
+.pcard-cta { display: inline-flex; align-items: center; gap: 6px; font-size: .9375rem; font-weight: 600; color: var(--accent); }
+.pcard-cta svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.pcard:hover .pcard-cta svg { transform: translateX(4px); }
+
+/* ---------- Product detail sheet ---------- */
+.dlg { padding: 0; border: 0; background: transparent; color: var(--ink); width: min(1100px, calc(100% - 32px)); max-width: none; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow: visible; }
+.dlg::backdrop { background: rgba(0, 0, 0, .74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dlg[open] { animation: dlg-in .35s var(--ease); }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+.dlg-body { max-height: inherit; overflow: auto; overscroll-behavior: contain; border-radius: var(--r-xl); }
+.dlg .story { padding-top: clamp(60px, 6vw, 68px); }
+.dlg .card:hover { transform: none; }
+.dlg-close { position: absolute; top: 12px; right: 12px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: var(--ink); }
+.dlg-close svg { width: 20px; height: 20px; }
+body:has(.dlg[open]) { overflow: hidden; }
+@media (max-width: 640px) {
+  .dlg { width: 100%; max-height: 92vh; max-height: 92dvh; margin: auto 0 0; }
+  .dlg-body { border-radius: 24px 24px 0 0; }
+  .dlg .story { border-radius: 24px 24px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .dlg[open] { animation: sheet-in .4s var(--ease); }
+  @keyframes sheet-in { from { opacity: 0; transform: translateY(48px); } }
+}
+
+/* ---------- Proof ---------- */
+.split { display: grid; gap: clamp(40px, 5vw, 72px); align-items: center; }
+@media (min-width: 980px) { .split { grid-template-columns: .92fr 1.08fr; } }
+.split > * { min-width: 0; }
+.checks { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+.checks li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; }
+.checks svg { width: 22px; height: 22px; color: var(--mint); margin-top: 2px; }
+.checks b { display: block; font-weight: 650; }
+.checks span { color: var(--ink-2); font-size: 1rem; }
+.aura { position: relative; }
+.aura::before { content: ""; position: absolute; inset: -12% -8%; pointer-events: none; background: radial-gradient(closest-side, rgba(156, 195, 255, .07), rgba(255, 158, 199, .03) 50%, transparent); }
+.receipt { border-radius: 26px; padding: clamp(18px, 3vw, 28px); }
+.receipt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.receipt-head strong { font: 650 1rem/1.2 var(--font-ui); }
+.receipt dl { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 11px 18px; margin: 0; font: 500 .8125rem/1.45 var(--font-mono); }
+.receipt dt { color: var(--ink-3); }
+.receipt dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.rule-line { border: 0; height: 1px; background: var(--line-2); margin: 16px 0; }
+.verified { color: var(--ok); font-weight: 600; }
+@media (max-width: 460px) { .receipt dl { grid-template-columns: 1fr; gap: 2px; } .receipt dd { margin-bottom: 10px; } }
+
+/* ---------- Platform map ---------- */
+.map-box { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 560px; margin-inline: auto; }
+.map-box::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 158, 199, .1), rgba(127, 240, 210, .06) 55%, transparent); pointer-events: none; }
+.map-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.legend { display: grid; gap: 24px; margin-top: 36px; }
+@media (min-width: 560px) { .legend { grid-template-columns: 1fr 1fr; } }
+.legend h3 { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+.legend ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; }
+.legend li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; border-bottom: 1px solid var(--line); }
+.legend li span:first-child { font-weight: 600; }
+.legend .when { font: 500 .78rem/1 var(--font-mono); color: var(--ink-3); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; }
+.swatch.solid { background: var(--mint); }
+.swatch.dash { border: 1.5px dashed var(--ink-3); }
+.diffs { display: grid; gap: 0 40px; margin-top: 72px; }
+@media (min-width: 680px) { .diffs { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .diffs { grid-template-columns: repeat(3, 1fr); } }
+.diff { padding: 26px 0 30px; border-top: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+.ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(127, 240, 210, .1); color: var(--mint); box-shadow: inset 0 0 0 1px rgba(127, 240, 210, .18); margin-bottom: 4px; }
+.ico svg { width: 20px; height: 20px; }
+.diff p { color: var(--ink-2); font-size: 1rem; }
+
+/* ---------- Roadmap ---------- */
+.timeline { list-style: none; margin: 56px 0 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: var(--line-2); }
+.timeline::after { content: ""; position: absolute; left: 11px; top: 10px; height: 40%; width: 2px; border-radius: 2px; background: linear-gradient(var(--mint), transparent); }
+.tl { position: relative; padding: 0 0 44px 48px; display: grid; gap: 8px; }
+.tl:last-child { padding-bottom: 0; }
+.tl::before { content: ""; position: absolute; left: 4px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #000; border: 2px solid var(--line-3); z-index: 1; }
+.tl.now::before { border-color: var(--mint); background: var(--mint); box-shadow: 0 0 0 5px rgba(127, 240, 210, .12); }
+.tl-when { font: 500 .8125rem/1.3 var(--font-mono); color: var(--accent); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tl p { color: var(--ink-2); max-width: 68ch; }
+@media (min-width: 900px) { .tl { grid-template-columns: 240px 1fr; column-gap: 32px; } .tl-when { grid-row: span 2; align-self: start; padding-top: 2px; } }
+
+/* ---------- Team ---------- */
+.team { display: grid; gap: 16px; margin-top: 52px; }
+@media (min-width: 980px) { .team { grid-template-columns: 1.05fr 1fr; align-items: stretch; } }
+.founder { padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; border-radius: var(--r-xl); }
+.person { display: flex; align-items: center; gap: 16px; }
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  font: 600 1.25rem/1 var(--font-display); letter-spacing: .02em; color: var(--ink);
+  background: radial-gradient(circle at 30% 25%, #1E1E22, #0B0B0C);
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 0 0 4px rgba(127, 240, 210, .08);
+}
+.person h3 { font: 600 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+.person p { color: var(--ink-3); font-size: .9375rem; margin-top: 2px; }
+.founder > p { color: var(--ink-2); }
+.founder .btn { margin-top: auto; align-self: flex-start; }
+.seats { display: grid; gap: 16px; }
+@media (min-width: 640px) { .seats { grid-template-columns: 1fr 1fr; } }
+.seat { padding: 22px; display: flex; flex-direction: column; gap: 8px; border-radius: var(--r-lg); border: 1px dashed var(--line-3); }
+.seat-tag { font: 500 .72rem/1.2 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.seat h3 { font-size: 1.0625rem; }
+.seat p { color: var(--ink-2); font-size: .9375rem; }
+.seat .btn-quiet { margin-top: auto; align-self: flex-start; }
+.advisors { margin-top: 22px; font-size: .9375rem; color: var(--ink-3); max-width: 70ch; }
+
+/* ---------- Plans ---------- */
+.plans { display: grid; gap: 16px; margin-top: 56px; align-items: stretch; }
+@media (min-width: 920px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+.plan { padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; gap: 18px; border-radius: var(--r-xl); }
+.plan-name { font: 600 1.5rem/1 var(--font-display); letter-spacing: -0.03em; margin: 0; }
+.plan-for { color: var(--ink-2); margin-top: -8px; }
+.plan .btn { margin-top: auto; align-self: flex-start; }
+.plan-badge { align-self: flex-start; font: 600 .72rem/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; color: #000; background: var(--nacre); background-size: 200% 100%; animation: sheen 9s linear infinite; }
+
+/* ---------- Partner ---------- */
+.perks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.perks li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; color: var(--ink-2); }
+.perks svg { width: 22px; height: 22px; color: var(--mint); margin-top: 1px; }
+.form { border-radius: 28px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 14px; }
+.form h3 { font-size: 1.25rem; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+.row2 { display: grid; gap: 14px; }
+@media (min-width: 560px) { .row2 { grid-template-columns: 1fr 1fr; } }
+input, select, textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 14px;
+  font: 400 1rem/1.3 var(--font-ui); color: var(--ink); background: #000; border: 1px solid var(--line-2);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input::placeholder, textarea::placeholder { color: #6E6E73; }
+textarea { min-height: 104px; resize: vertical; }
+input:hover, select:hover, textarea:hover { border-color: var(--line-3); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--mint); box-shadow: 0 0 0 4px rgba(127, 240, 210, .15); }
+.form .btn { width: 100%; }
+.form-status { font-size: .9375rem; min-height: 1.4em; color: var(--ink-2); }
+.form-status[data-tone="ok"] { color: var(--ok); }
+.form-status[data-tone="warn"] { color: var(--warn); }
+.form-status[data-tone="crit"] { color: var(--crit); }
+.fine { font-size: .8125rem; color: var(--ink-3); }
+
+/* ---------- Footer, dock ---------- */
+footer { padding-block: 56px 40px; border-top: 1px solid var(--line); margin-top: clamp(32px, 5vw, 64px); }
+.foot { display: grid; gap: 32px; }
+@media (min-width: 760px) { .foot { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+.foot-tag { margin-top: 14px; color: var(--ink-2); max-width: 36ch; }
+.foot h4 { font: 600 .78rem/1.2 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.foot a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; transition: color .2s; }
+.foot a:hover { color: var(--ink); }
+.legal { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: .8125rem; color: var(--ink-3); }
+.dock { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); width: min(440px, calc(100% - 32px)); border-radius: 999px; padding: 6px 6px 6px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; animation: dock-in .45s var(--ease); }
+@keyframes dock-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+.dock span { font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+@media (min-width: 721px) { .dock { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .marquee-track { width: auto; }
+  .marquee ul[aria-hidden="true"] { display: none; }
+  .marquee ul { flex-wrap: wrap; row-gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="ocean" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="nx-mark" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M11.2 17.5 L10.4 17.1 L9.8 16.6 L9.1 16.0 L8.6 15.3 L8.1 14.5 L7.7 13.6 L7.4 12.7 L7.3 11.8 L7.2 10.8 L7.3 9.7 L7.5 8.7 L7.9 7.7 L8.3 6.7 L8.9 5.8 L9.7 4.9 L10.6 4.1 L11.5 3.5 L12.6 2.9 L13.8 2.4 L15.0 2.2 L16.3 2.0 L17.6 2.0 L19.0 2.2 L20.3 2.6 L21.6 3.1 L22.9 3.9 L24.1 4.8 L25.2 5.8 L26.1 7.0 L27.0 8.4 L27.6 9.9 L28.1 11.4 L28.4 13.1 L28.5 14.8 L28.3 16.6 L28.0 18.4 L27.4 20.1 L26.5 21.8 L25.5 23.4 L24.2 24.9 L22.7 26.3 L21.0 27.5 L19.1 28.5 L17.1 29.2 L15.0 29.7 L12.7 30.0 L10.4 29.9 L8.1 29.6 L5.8 29.0 L3.5 28.0 Z"/>
+        <path vector-effect="non-scaling-stroke" stroke-width="1.3" d="M15.0 11.1 L15.4 11.1 L15.8 11.3 L16.1 11.5 L16.4 11.9 L16.5 12.3 L16.5 12.8 L16.3 13.2 L16.0 13.7 L15.6 14.0 L15.0 14.2 L14.4 14.2 L13.8 14.0 L13.3 13.7 L12.9 13.4 L12.6 12.7 L12.4 12.0 L12.5 11.1 L12.8 10.3 L13.4 9.6 L14.2 9.1 L15.2 8.9 L16.2 8.9 L17.3 9.3 L18.2 10.0 L19.0 11.0 L19.4 12.2 L19.5 13.6 L19.1 15.0 L18.2 16.3 L17.0 17.3 L15.4 18.0 L13.6 18.2 L11.2 17.5"/>
+        <path vector-effect="non-scaling-stroke" stroke-width="1.1" d="M28.3 16.6 Q24.3 13.2 19.4 13.7 M27.0 8.4 Q22.2 8.0 19.0 11.0 M21.6 3.1 Q18.0 5.4 17.2 9.2 M15.0 2.2 Q13.6 5.7 15.0 8.9 M9.7 4.9 Q10.5 8.2 13.2 9.8 M7.3 9.7 Q9.6 11.7 12.4 11.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-see" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></symbol>
+    <symbol id="i-block" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6l8-3z"/><path d="M9 12h6"/></g></symbol>
+    <symbol id="i-retest" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6"/><path d="M20 4v4.6h-4.6"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.4"/><path d="M4 20v-4.6h4.6"/></g></symbol>
+    <symbol id="i-prove" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 12.4l2.2 2.2L15.5 10"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.6 2.6L16 9.5"/></g></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a8 8 0 1 0 8 8"/><path d="M20 4v8h-8"/></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 6v8M16 6v8M4 10v4a8 8 0 0 0 16 0v-4"/></g></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h7M8 11h5"/></g></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h11M7 9h11M7 4h3a5 5 0 0 1 0 10H7l8 7"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap" id="top">
+  <div class="wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="#top" aria-label="NAUTILYX home"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#nx-mark"/></svg>NAUTILYX</a>
+      <ul class="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="#plans">Plans</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="#partner">Become a Design Partner</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </nav>
+    <div class="menu glass" id="menu" hidden>
+      <a href="#products">Products</a>
+      <a href="#proof">Proof</a>
+      <a href="#parts">Platform</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#team">Team</a>
+      <a href="security.html">Security</a>
+      <a href="#plans">Plans</a>
+      <a class="btn btn-primary" href="#partner">Become a Design Partner</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy load">
+        <p class="eyebrow">Sovereign security platform · Made in India</p>
+        <h1 id="hero-title"><span class="ln">Find it.</span> <span class="ln">Block it.</span> <span class="ln iri-text">Prove it.</span></h1>
+        <p class="lead">NAUTILYX finds the weak points in your web apps and APIs, blocks them at the edge once you approve, re-tests every fix and gives your auditor signed proof. Hosted in India or on your own servers.</p>
+        <div class="hero-cta" id="hero-cta">
+          <a class="btn btn-primary" href="#partner">Become a Design Partner</a>
+          <a class="btn btn-ghost" href="#products">Explore the Products <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero-proof">
+          <div><b data-count="99.7" data-dec="1" data-suffix="%">99.7%</b><span>attacks blocked, GoTestWAF</span></div>
+          <div><b data-count="19">19</b><span>scanner modules</span></div>
+          <div><b>Ed25519</b><span>signed evidence</span></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="shell-box">
+          <canvas id="shell-loop" role="img" aria-label="A glowing nautilus shell. Five chambers light up in turn as a finding moves through See, Find, Block, Re-test and Prove."></canvas>
+        </div>
+        <div class="live glass" id="live" role="tabpanel" aria-labelledby="tab-0" aria-live="off">
+          <div class="live-body">
+            <div class="live-top">
+              <span class="live-icon" aria-hidden="true"><svg><use id="live-use" href="#i-see"/></svg></span>
+              <span class="live-label" id="live-label">See · Website privacy map</span>
+              <span class="pill" id="live-pill" data-tone="warn">Flagged</span>
+            </div>
+            <p class="live-title" id="live-title">4 trackers send form data abroad</p>
+            <p class="live-detail" id="live-detail">app.example.com → 2 countries</p>
+          </div>
+          <div class="live-bar" id="live-bar" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="seg-row">
+          <div class="seg glass" role="tablist" aria-label="Steps of the NAUTILYX loop" id="loop-tabs">
+            <button type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="live" tabindex="0">See</button>
+            <button type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="live" tabindex="-1">Find</button>
+            <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="live" tabindex="-1">Block</button>
+            <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="live" tabindex="-1">Re-test</button>
+            <button type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="live" tabindex="-1">Prove</button>
+          </div>
+          <button class="round glass" type="button" id="loop-play" aria-label="Pause the loop demo"><svg aria-hidden="true"><use id="loop-play-use" href="#i-pause"/></svg></button>
+        </div>
+        <p class="sample-note">Sample data</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Built for -->
+  <div class="trust">
+    <div class="wrap trust-row">
+      <p>Built for</p>
+      <div class="marquee">
+        <div class="marquee-track">
+          <ul><li>SEBI CSCRF</li><li>RBI Directions</li><li>IRDAI</li><li>CERT-In</li><li>DPDP Act</li><li>RBI Digital Lending</li><li>Make in India</li></ul>
+          <ul aria-hidden="true"><li>SEBI CSCRF</li><li>RBI Directions</li><li>IRDAI</li><li>CERT-In</li><li>DPDP Act</li><li>RBI Digital Lending</li><li>Make in India</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why now -->
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Why now</p>
+        <h2 id="why-title">The rules changed. <span class="dim">Proof is now part of the job.</span></h2>
+        <p class="lead">Indian regulators now ask for testing on a fixed schedule and for proof that every finding was closed. Most teams still track this in spreadsheets, PDFs and email.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b data-count="3" data-suffix=" months">3 months</b><p>to close VAPT findings under SEBI CSCRF</p></div>
+        <div class="fact"><b data-count="6" data-suffix=" months">6 months</b><p>between vulnerability assessments under the RBI directions of July 2026</p></div>
+        <div class="fact"><b>13 May 2027</b><p>when the DPDP Act's security obligations begin</p></div>
+      </div>
+      <a class="btn-quiet more" href="#coverage">See every rule we map <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="parts" aria-labelledby="parts-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">The platform</p>
+        <h2 id="parts-title">One platform. <span class="dim">Six parts, one loop.</span></h2>
+        <p class="lead">Connect what you run, and NAUTILYX finds the problems, blocks them, tests again and signs the proof. Two parts are also sold as products on their own: NAUTILYX WAF and NAUTILYX WebScanner.</p>
+      </div>
+      <div class="diffs" style="margin-top:40px">
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-see"/></svg></span><h3>Connect</h3><p>Add your apps, APIs, domains and servers in one dashboard, and prove you own them.</p><span class="pill" style="justify-self:start">Launch · Jan 2027</span></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-find"/></svg></span><h3>Red-team scanning</h3><p>We attack what you connected the way a red team would, watch it between tests and write the report.</p><span class="pill" style="justify-self:start">Launch · Jan 2027</span></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-prove"/></svg></span><h3>Signed proof</h3><p>Every fix is tested again and signed, so your audit report rests on evidence your auditor can check.</p><span class="pill" style="justify-self:start">Launch · Jan 2027</span></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-book"/></svg></span><h3>Virtual CISO</h3><p>Tells you what to fix first and what your regulator needs, in plain words, with the record behind each answer.</p><span class="pill" data-tone="mute" style="justify-self:start">Early access</span></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-loop"/></svg></span><h3>AI SOC</h3><p>Watches around the clock, groups alerts into incidents, explains them and sends them to your SIEM.</p><span class="pill" data-tone="mute" style="justify-self:start">Early access</span></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-block"/></svg></span><h3>AI agent firewall</h3><p>Spots AI agents and bots acting on your site, such as an AI browser filling forms, and stops the ones you don't allow.</p><span class="pill" data-tone="mute" style="justify-self:start">Early access</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Products</p>
+        <h2 id="products-title">Four products. <span class="dim">The tests behind each one.</span></h2>
+        <p class="lead">Each product handles one part of the loop, and all four share one console. WAF and WebScanner can also be bought on their own. Open any product to see its full story and the tests behind it.</p>
+      </div>
+      <div class="pcards">
+        <article class="card pcard">
+          <div class="pcard-top"><span class="prod">WAF</span><span class="pcard-step">Step 3 · Block</span></div>
+          <h3 class="pcard-hook"><button type="button" class="pcard-open" data-open="dlg-shield" aria-haspopup="dialog">A WAF that beats open-source and keeps pace with the cloud giants?</button></h3>
+          <p class="pcard-text">Our own Rust WAF, tested head-to-head on one machine.</p>
+          <div class="pcard-stat"><b data-count="99.7" data-dec="1" data-suffix="%">99.7%</b><span>of attacks blocked</span></div>
+          <span class="pcard-cta" aria-hidden="true">See the proof <svg><use href="#i-arrow"/></svg></span>
+        </article>
+        <article class="card pcard">
+          <div class="pcard-top"><span class="prod">WebScanner</span><span class="pcard-step">Steps 2, 4 · Find</span></div>
+          <h3 class="pcard-hook"><button type="button" class="pcard-open" data-open="dlg-probe" aria-haspopup="dialog">A scanner that knows your stack and shows only what's real?</button></h3>
+          <p class="pcard-text">19 modules in parallel, with checks built not to harm the server they scan.</p>
+          <div class="pcard-stat"><b>0</b><span>false alarms on 698 safe cases, OWASP Benchmark 1.2</span></div>
+          <span class="pcard-cta" aria-hidden="true">See the proof <svg><use href="#i-arrow"/></svg></span>
+        </article>
+        <article class="card pcard">
+          <div class="pcard-top"><span class="prod">See</span><span class="pcard-step">Step 1 · See</span></div>
+          <h3 class="pcard-hook"><button type="button" class="pcard-open" data-open="dlg-see" aria-haspopup="dialog">Where does your website send your customers' data?</button></h3>
+          <p class="pcard-text">Every script, tracker and cookie, and the country it reaches.</p>
+          <div class="pcard-stat"><b>13 May 2027</b><span>when DPDP duties begin</span></div>
+          <span class="pcard-cta" aria-hidden="true">See the proof <svg><use href="#i-arrow"/></svg></span>
+        </article>
+        <article class="card pcard">
+          <div class="pcard-top"><span class="prod">Proof</span><span class="pcard-step">Step 5 · Prove</span></div>
+          <h3 class="pcard-hook"><button type="button" class="pcard-open" data-open="dlg-proof" aria-haspopup="dialog">Still collecting screenshots before every audit?</button></h3>
+          <p class="pcard-text">Every closed finding becomes one signed record.</p>
+          <div class="pcard-stat"><b>Ed25519</b><span>signed records your auditor can check</span></div>
+          <span class="pcard-cta" aria-hidden="true">See the proof <svg><use href="#i-arrow"/></svg></span>
+        </article>
+      </div>
+      <dialog class="dlg" id="dlg-shield" aria-labelledby="h-shield">
+        <button type="button" class="dlg-close glass" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div class="dlg-body">
+        <article class="card story story-wide iri">
+          <div class="story-copy">
+            <div class="story-tag"><span class="prod">WAF</span><span>Web and API protection · Step 3, Block</span></div>
+            <h3 class="hook" id="h-shield">Need a WAF that beats open-source and keeps pace with the cloud giants?</h3>
+            <p>NAUTILYX WAF is our own engine, written in Rust. Tested on the same machine against two popular open-source WAFs, it caught far more attacks and handled the most traffic. Its detection sits in the same top tier as the leading cloud WAFs' published results.</p>
+            <div class="story-stats">
+              <div><b data-count="99.7" data-dec="1" data-suffix="%">99.7%</b><span>of attacks blocked</span></div>
+              <div><b data-count="0">0</b><span>of 141 safe requests blocked</span></div>
+              <div><b data-count="7595">7,595</b><span>requests per second on one laptop</span></div>
+            </div>
+            <div class="chips"><span>Rust</span><span>HTTP/3</span><span>OWASP CRS 4.7</span><span>ML classifier</span><span>eBPF DDoS filter</span><span>WASM plugins</span></div>
+          </div>
+          <figure class="proof-panel" aria-labelledby="shield-cap">
+            <figcaption id="shield-cap"><b>Head-to-head on one machine</b><span>GoTestWAF · 675 attacks, 141 safe requests · 8 Sep 2026</span></figcaption>
+            <div class="bars" role="list" aria-label="GoTestWAF score, best setting">
+              <p class="bars-title">GoTestWAF score, best setting</p>
+              <div class="bar-row us" role="listitem" title="NAUTILYX WAF: 99.6%"><span class="bar-name">NAUTILYX WAF</span><span class="bar-track" aria-hidden="true"><i style="--v:99.64%"></i></span><span class="bar-val">99.6%</span></div>
+              <div class="bar-row" role="listitem" title="Open-source WAF A: 75.3%"><span class="bar-name">Open-source WAF A</span><span class="bar-track" aria-hidden="true"><i style="--v:75.3%"></i></span><span class="bar-val">75.3%</span></div>
+              <div class="bar-row" role="listitem" title="Open-source WAF B: 68.5%"><span class="bar-name">Open-source WAF B</span><span class="bar-track" aria-hidden="true"><i style="--v:68.51%"></i></span><span class="bar-val">68.5%</span></div>
+            </div>
+            <div class="bars" role="list" aria-label="Clean traffic, requests per second">
+              <p class="bars-title">Clean traffic, requests per second</p>
+              <div class="bar-row us" role="listitem" title="NAUTILYX WAF: 7,595"><span class="bar-name">NAUTILYX WAF</span><span class="bar-track" aria-hidden="true"><i style="--v:100%"></i></span><span class="bar-val">7,595</span></div>
+              <div class="bar-row" role="listitem" title="Open-source WAF A: 6,006"><span class="bar-name">Open-source WAF A</span><span class="bar-track" aria-hidden="true"><i style="--v:79.08%"></i></span><span class="bar-val">6,006</span></div>
+              <div class="bar-row" role="listitem" title="Open-source WAF B: 2,000"><span class="bar-name">Open-source WAF B</span><span class="bar-track" aria-hidden="true"><i style="--v:26.33%"></i></span><span class="bar-val">2,000</span></div>
+            </div>
+            <p class="panel-note">WAF B reached its best score only by blocking all 141 safe requests. NAUTILYX WAF blocked one.</p>
+          </figure>
+          <p class="story-foot">Top numbers: GoTestWAF 1.1.19 on 11 Oct 2026, with 673 of 675 attacks blocked, all 141 safe requests passed and 100% on API security. Open-source WAF A and B are two widely used open-source WAFs, each at its best setting. Inside the rule engine, a matched attack is blocked in about half a microsecond (micro-benchmark). Full test reports are available on request.</p>
+        </article>
+        </div>
+      </dialog>
+      <dialog class="dlg" id="dlg-probe" aria-labelledby="h-probe">
+        <button type="button" class="dlg-close glass" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div class="dlg-body">
+        <article class="card story story-wide flip iri">
+          <div class="story-copy">
+            <div class="story-tag"><span class="prod">WebScanner</span><span>Vulnerability assessment · Steps 2 and 4, Find and re-test</span></div>
+            <h3 class="hook" id="h-probe">Need a scanner that knows your stack and shows you only what's real?</h3>
+            <p>WebScanner picks its attacks to match each target: its operating system, database and template engine. Every module runs in parallel, then WebScanner confirms what it finds, so your team gets real issues instead of a wall of noise.</p>
+            <div class="story-stats">
+              <div><b>0</b><span>false alarms on 698 safe cases, OWASP Benchmark 1.2</span></div>
+              <div><b data-count="19">19</b><span>scanner modules, running in parallel</span></div>
+              <div><b>272 of 272</b><span>SQL injection cases found on the same benchmark</span></div>
+            </div>
+            <div class="chips"><span>Async engine</span><span>Headless browser</span><span>Out-of-band callbacks</span><span>API discovery</span><span>Logged-in scans</span><span>AI false-positive filter</span></div>
+          </div>
+          <figure class="proof-panel" aria-labelledby="probe-cap">
+            <figcaption id="probe-cap"><b>We publish what we miss</b><span>OWASP Benchmark 1.2 · our own runs against a local lab · December 2026</span></figcaption>
+            <div class="bars" role="list" aria-label="Real vulnerabilities found, by type">
+              <p class="bars-title">Real vulnerabilities found</p>
+              <div class="bar-row us" role="listitem" title="SQL injection: 272 of 272"><span class="bar-name">SQL injection</span><span class="bar-track" aria-hidden="true"><i style="--v:100.00%"></i></span><span class="bar-val">100%</span></div>
+              <div class="bar-row us" role="listitem" title="Command injection: 98 of 126"><span class="bar-name">Command injection</span><span class="bar-track" aria-hidden="true"><i style="--v:77.78%"></i></span><span class="bar-val">78%</span></div>
+              <div class="bar-row us" role="listitem" title="Cross-site scripting: 186 of 246"><span class="bar-name">Cross-site scripting</span><span class="bar-track" aria-hidden="true"><i style="--v:75.61%"></i></span><span class="bar-val">76%</span></div>
+              <div class="bar-row" role="listitem" title="Path traversal: 26 of 133"><span class="bar-name">Path traversal</span><span class="bar-track" aria-hidden="true"><i style="--v:19.55%"></i></span><span class="bar-val">20%</span></div>
+            </div>
+            <p class="panel-note">Found: SQL injection 272 of 272, command injection 98 of 126, cross-site scripting 186 of 246, path traversal 26 of 133. Three of the four categories were tuned after we saw the benchmark, so expect lower numbers on applications we have not seen.</p>
+          </figure>
+          <p class="story-foot">Checks are built so they cannot change or damage the server they scan. The library holds 413 payloads, filtered by operating system, database and template engine before they are sent. On VAmPI, a public test API, WebScanner found all 18 expected issues and raised none of the 24 expected negatives (27 Oct 2026). WebScanner scans only targets you prove you own.</p>
+        </article>
+        </div>
+      </dialog>
+      <dialog class="dlg" id="dlg-see" aria-labelledby="h-see">
+        <button type="button" class="dlg-close glass" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div class="dlg-body">
+        <article class="card story story-wide">
+          <div class="story-copy">
+            <div class="story-tag"><span class="prod">See</span><span>Apps and data flows · Step 1</span></div>
+            <h3 class="hook" id="h-see">Do you know where your website sends your customers' data?</h3>
+            <p>See lists every third-party script, tracker and cookie on your site, and the country each one sends data to. Have the answer ready before the DPDP Act starts on 13 May 2027, and before an auditor asks.</p>
+            <div class="chips"><span>Third-party scripts</span><span>Trackers</span><span>Cookies</span><span>Form data destinations</span><span>Country of each</span></div>
+          </div>
+          <figure class="proof-panel" aria-labelledby="see-cap">
+            <figcaption id="see-cap"><b>Privacy map</b><span>Example · app.example.com</span></figcaption>
+            <ul class="mini-flows" aria-label="Example: scripts and the country they send data to">
+              <li><span>tags.example.net</span><span class="arrow" aria-hidden="true"></span><span class="cc">US</span></li>
+              <li><span>pixel.example.org</span><span class="arrow" aria-hidden="true"></span><span class="cc">SG</span></li>
+              <li><span>chat.example.com</span><span class="arrow" aria-hidden="true"></span><span class="cc" data-tone="ok">IN</span></li>
+              <li><span>cdn.example.com</span><span class="arrow" aria-hidden="true"></span><span class="cc" data-tone="ok">IN</span></li>
+            </ul>
+            <p class="panel-note">Two of these destinations are outside India. See flags them so you can decide before your customers or the regulator ask.</p>
+          </figure>
+          <p class="story-foot">Websites at launch in Jan 2027. Mobile apps and infrastructure follow later in 2027. Built on the same headless browser that powers WebScanner.</p>
+        </article>
+        </div>
+      </dialog>
+      <dialog class="dlg" id="dlg-proof" aria-labelledby="h-proof">
+        <button type="button" class="dlg-close glass" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div class="dlg-body">
+        <article class="card story story-wide">
+          <div class="story-copy">
+            <div class="story-tag"><span class="prod">Proof</span><span>Signed evidence · Step 5</span></div>
+            <h3 class="hook" id="h-proof">Still collecting screenshots before every audit?</h3>
+            <p>Proof turns every closed finding into one signed record: what was found, how it was blocked, who approved it and the re-test that proved it. Records roll up into packs for your regulator, and your auditor checks them with our public key.</p>
+            <div class="chips"><span>Ed25519</span><span>SHA-256 chain</span><span>CVSS 3.1</span><span>SEBI CSCRF</span><span>RBI</span><span>DPDP</span></div>
+          </div>
+          <figure class="proof-panel" aria-labelledby="proof-cap">
+            <figcaption id="proof-cap"><b>Evidence chain</b><span>Example · each record signed and linked to the one before</span></figcaption>
+            <div class="mini-chain" aria-label="Example: three linked, signed evidence records">
+              <div class="blk"><b>#0141</b><span>03b5…4ab1</span></div><i aria-hidden="true"></i>
+              <div class="blk on"><b>#0142</b><span>d043…9742</span></div><i aria-hidden="true"></i>
+              <div class="blk"><b>#0143</b><span>signed</span></div>
+            </div>
+            <p class="panel-note">Change one record and every record after it stops verifying, so tampering is caught at once.</p>
+          </figure>
+          <p class="story-foot">SEBI CSCRF, RBI and DPDP packs at launch in Jan 2027. IRDAI and CERT-In packs follow later in 2027. See a full sample record in the Proof section below.</p>
+        </article>
+        </div>
+      </dialog>
+      <div class="core-strip">
+        <p><strong>All four run on one platform.</strong> One console and login, roles, a tamper-evident audit log and Copilot fix cards for every finding. Run it as SaaS hosted in India or on your own servers, from the same code.</p>
+        <div class="core-chips"><span>Copilot</span><span>Roles &amp; SSO</span><span>Audit log</span><span>India SaaS</span><span>On-premise</span><span>SIEM export</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section class="section" id="proof" aria-labelledby="proof-title">
+    <div class="wrap split">
+      <div class="rv">
+        <p class="eyebrow">Proof</p>
+        <h2 id="proof-title">Evidence your auditor <span class="dim">can verify.</span></h2>
+        <p class="lead">Every closed finding becomes one record: what was found, how it was blocked, who approved it and the re-test that proved it. Records are chained, so nobody can change one without breaking the chain.</p>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Signed with Ed25519</b><span>Your auditor checks any record with our public key, without access to our systems.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Mapped to your regulator</b><span>Each record links to the SEBI, RBI, IRDAI, CERT-In or DPDP clause it satisfies.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Reports people can read</b><span>Closure reports with CVSS v3.1 scores and a one-page summary for your board.</span></div></li>
+        </ul>
+      </div>
+      <div class="aura rv">
+        <div class="card receipt iri" role="group" aria-label="Sample evidence record">
+          <div class="receipt-head"><strong>Evidence record NX-EV-2027-0142</strong><span class="pill" data-tone="ok">Signed</span></div>
+          <dl>
+            <dt>Asset</dt><dd>app.example.com · POST /api/v2/login</dd>
+            <dt>Finding</dt><dd>SQL injection · CVSS 3.1 9.8 Critical</dd>
+            <dt>Found</dt><dd>14 Jan 2027, 10:42 IST · WebScanner</dd>
+            <dt>Blocked</dt><dd>10:51 IST · WAF patch VP-0142, approved by the CISO</dd>
+            <dt>Re-tested</dt><dd>10:52 IST · attack blocked, HTTP 403</dd>
+            <dt>Mapped to</dt><dd>SEBI CSCRF VAPT closure · CERT-In · OWASP A03 Injection</dd>
+          </dl>
+          <hr class="rule-line">
+          <dl>
+            <dt>SHA-256</dt><dd>d043c41e1912f6815f54a9e62b1918e1445c2320fbcafc0cc39836e7da9e9742</dd>
+            <dt>Previous</dt><dd>03b5c7f7…846f14ab1</dd>
+            <dt>Signature</dt><dd>Ed25519 · <span class="verified">verified</span></dd>
+          </dl>
+        </div>
+        <p class="note">Sample record for illustration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section class="section" id="platform" aria-labelledby="platform-title">
+    <div class="wrap split">
+      <div class="rv">
+        <p class="eyebrow">Built like a nautilus</p>
+        <h2 id="platform-title">One shell. <span class="dim">A new chamber at a time.</span></h2>
+        <p class="lead">A nautilus grows one chamber at a time. Each new chamber is sealed into the same shell, and one living thread, the siphuncle, runs through all of them. NAUTILYX grows the same way: every product is a chamber on one platform, joined by one data model, one console and one evidence trail.</p>
+        <div class="legend">
+          <div>
+            <h3><span class="swatch solid" aria-hidden="true"></span>At launch</h3>
+            <ul>
+              <li><span>WAF</span><span class="when">Jan 2027</span></li>
+              <li><span>WebScanner</span><span class="when">Jan 2027</span></li>
+              <li><span>Proof</span><span class="when">Jan 2027</span></li>
+              <li><span>See</span><span class="when">Jan 2027</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3><span class="swatch dash" aria-hidden="true"></span>Next chambers</h3>
+            <ul>
+              <li><span>AI Guard</span><a class="btn-quiet" href="#partner" data-interest="AI Guard">Early access</a></li>
+              <li><span>Comply</span><a class="btn-quiet" href="#partner" data-interest="Comply">Early access</a></li>
+              <li><span>SOC</span><a class="btn-quiet" href="#partner" data-interest="SOC">Early access</a></li>
+              <li><span>Data</span><a class="btn-quiet" href="#partner" data-interest="Data">Early access</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="map-box rv">
+        <canvas id="shell-map" role="img" aria-label="A nautilus shell used as a product map. The inner chambers are WAF, WebScanner, Proof and See, available at launch. The outer chambers are AI Guard, Comply, SOC and Data, coming next. A thread through every chamber stands for the shared platform."></canvas>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="diffs">
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-loop"/></svg></span><h3>The whole loop in one console</h3><p>Find, block, re-test and prove without moving data between tools.</p></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-hand"/></svg></span><h3>Nothing changes without approval</h3><p>Every patch waits for a person on your team to approve it before it goes live.</p></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-flag"/></svg></span><h3>Sovereign by design</h3><p>SaaS hosted in India or on-premise from one package. Your data stays in India, and the IP is Indian-owned.</p></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-book"/></svg></span><h3>Rules mapped for you</h3><p>SEBI, RBI, IRDAI, CERT-In and DPDP clauses are mapped to tests and evidence, and updated as new circulars arrive.</p></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-rupee"/></svg></span><h3>Priced per application</h3><p>Development, staging and production are all included, and you're billed in rupees.</p></div>
+        <div class="diff"><span class="ico" aria-hidden="true"><svg><use href="#i-lock"/></svg></span><h3>We pass our own tests</h3><p>WebScanner scans the NAUTILYX console on every release, and an independent firm tests it before launch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coverage -->
+  <section class="section" id="coverage" aria-labelledby="coverage-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Coverage</p>
+        <h2 id="coverage-title">Mapped to the rules <span class="dim">you answer to.</span></h2>
+        <p class="lead">Every test and every evidence record links to the clause it satisfies. We update the mapping as new circulars arrive.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cov">
+          <thead><tr><th scope="col">Rule</th><th scope="col">Who it covers</th><th scope="col">What it asks for</th><th scope="col">NAUTILYX</th></tr></thead>
+          <tbody>
+            <tr><td>SEBI CSCRF</td><td>Brokers, AMCs, depository participants</td><td>Close VAPT findings within three months, and stay accountable for every vendor.</td><td><div class="tags"><span class="tag">WebScanner</span><span class="tag">Proof</span></div></td></tr>
+            <tr><td>SEBI AI advisory · May 2026</td><td>SEBI-regulated entities</td><td>Consider virtual patching and AI-based vulnerability assessment, secure APIs and keep SBOMs.</td><td><div class="tags"><span class="tag">WAF</span><span class="tag">WebScanner</span><span class="tag">Proof</span></div></td></tr>
+            <tr><td>RBI directions · Jul 2026</td><td>Banks and NBFCs</td><td>A vulnerability assessment every 6 months and a penetration test every 12 months.</td><td><div class="tags"><span class="tag">WebScanner</span><span class="tag">Proof</span></div></td></tr>
+            <tr><td>IRDAI guidelines · Apr 2026</td><td>Insurers</td><td>An external penetration test every 6 months.</td><td><div class="tags"><span class="tag">WebScanner</span><span class="tag">Proof</span></div></td></tr>
+            <tr><td>CERT-In directions</td><td>Organisations in India</td><td>Report incidents within 6 hours, keep logs for 180 days and get audited at least once a year.</td><td><div class="tags"><span class="tag">WAF</span><span class="tag">Proof</span></div></td></tr>
+            <tr><td>RBI Digital Lending Directions</td><td>Lenders and lending apps</td><td>No access to files, contacts or call logs, and borrower data kept on servers in India.</td><td><div class="tags"><span class="tag">See</span></div></td></tr>
+            <tr><td>DPDP Act · from 13 May 2027</td><td>Anyone handling personal data</td><td>Reasonable security safeguards and breach reports within 72 hours.</td><td><div class="tags"><span class="tag">See</span><span class="tag">Proof</span></div></td></tr>
+            <tr><td>Make in India procurement</td><td>Government and PSUs</td><td>Preference for Indian suppliers, with data kept on premises.</td><td><div class="tags"><span class="tag">Sovereign edition</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Summaries for orientation. Check each circular for the exact wording that applies to you.</p>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Roadmap</p>
+        <h2 id="roadmap-title">Where NAUTILYX <span class="dim">is going.</span></h2>
+        <p class="lead">We start with the loop for Indian banks, brokers and insurers, then add a chamber at a time and take the platform abroad.</p>
+      </div>
+      <ol class="timeline">
+        <li class="tl now rv"><div class="tl-when">Jan 2027 <span class="pill">Building now</span></div><h3>Launch</h3><p>WAF, WebScanner, Proof and See for websites in one console, with the approval-based loop, signed evidence and Copilot.</p></li>
+        <li class="tl rv"><div class="tl-when">Mar 2027</div><h3>Ready for the enterprise</h3><p>Single sign-on, the full on-premise edition, AI scan planning, and integrations with GitHub, GitLab, Jira, Slack and Teams.</p></li>
+        <li class="tl rv"><div class="tl-when">Apr – Sep 2027</div><h3>Regulator packs</h3><p>Evidence packs for SEBI, RBI, IRDAI, CERT-In and DPDP, an auditor portal, SBOMs, See for infrastructure and mobile apps in beta, and AI that runs fully offline on-premise.</p></li>
+        <li class="tl rv"><div class="tl-when">Oct 2027 – Mar 2028</div><h3>AI Guard</h3><p>A gateway for your LLMs with prompt-injection and data-leak protection, and virtual patches pushed to the WAF you already run: Cloudflare, AWS WAF or F5.</p></li>
+        <li class="tl rv"><div class="tl-when">Apr – Sep 2028</div><h3>Beyond India</h3><p>Comply in beta, security for AI agents and MCP tools, a console for managed security partners, and our first market outside India.</p></li>
+        <li class="tl rv"><div class="tl-when">Oct 2028 – Sep 2029</div><h3>A global platform</h3><p>An AI SOC analyst, data security, hosting in the EU and the Middle East, and evidence packs for DORA and NIS2.</p></li>
+      </ol>
+      <p class="note">Dates are targets and may move. We update this page as they do.</p>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Team</p>
+        <h2 id="team-title">A small team. <span class="dim">Serious engineering.</span></h2>
+        <p class="lead">NAUTILYX is founder-led. The core products are already built, and we're now hiring our first engineers and a co-founder who knows Indian banking and finance.</p>
+      </div>
+      <div class="team">
+        <article class="card founder iri">
+          <div class="person"><span class="avatar" aria-hidden="true">AS</span><div><h3>Ayush Sinha</h3><p>Founder &amp; CEO</p></div></div>
+          <p>A principal cloud and network security engineer. Built the WAF and the WebScanner at the heart of NAUTILYX, and has led penetration tests that found critical flaws before launch. Background in OpenStack cloud, software-defined networking and application security.</p>
+          <ul class="feat"><li>Owns product, engineering and security research</li><li>Works directly with every design partner</li></ul>
+          <a class="btn btn-ghost" href="#partner">Talk to the Founder <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <div class="seats">
+          <div class="seat"><span class="seat-tag">Open seat</span><h3>Co-founder, BFSI sales</h3><p>Opens doors at banks, brokers and insurers, and leads our first enterprise deals.</p><a class="btn-quiet" href="#partner" data-interest="Joining the team">Get in touch</a></div>
+          <div class="seat"><span class="seat-tag">Open seat</span><h3>Rust engineer, WAF</h3><p>Works on the data plane: protocols, performance and the rule engine.</p><a class="btn-quiet" href="#partner" data-interest="Joining the team">Get in touch</a></div>
+          <div class="seat"><span class="seat-tag">Open seat</span><h3>Python engineer, WebScanner</h3><p>Builds assessment engines and the shared platform.</p><a class="btn-quiet" href="#partner" data-interest="Joining the team">Get in touch</a></div>
+          <div class="seat"><span class="seat-tag">Open seat</span><h3>Security researcher</h3><p>Maps SEBI, RBI, IRDAI, CERT-In and DPDP rules to tests and evidence.</p><a class="btn-quiet" href="#partner" data-interest="Joining the team">Get in touch</a></div>
+        </div>
+      </div>
+      <p class="advisors">We're forming an advisory board with a former bank CISO, a partner at a CERT-In-empanelled audit firm and a regulatory expert.</p>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section class="section" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Plans</p>
+        <h2 id="plans-title">Start small. <span class="dim">Grow chamber by chamber.</span></h2>
+        <p class="lead">Every plan is priced per application, with all environments included, in rupees. Run it as SaaS or on your own servers.</p>
+      </div>
+      <div class="plans">
+        <article class="card plan rv">
+          <h3 class="plan-name">Basic</h3>
+          <p class="plan-for">For a small team getting started.</p>
+          <ul class="feat"><li>SaaS hosted in India</li><li>1–3 applications</li><li>Email support</li><li>Pay by card or UPI</li></ul>
+          <a class="btn btn-ghost" href="#partner">Join the Waitlist</a>
+        </article>
+        <article class="card plan iri rv">
+          <span class="plan-badge">For regulated teams</span>
+          <h3 class="plan-name">Pro</h3>
+          <p class="plan-for">Evidence packs and single sign-on.</p>
+          <ul class="feat"><li>SaaS hosted in India</li><li>Up to 25 applications</li><li>Proof evidence packs</li><li>Single sign-on and audit-log export</li><li>Priority support</li></ul>
+          <a class="btn btn-primary" href="#partner">Talk to Us</a>
+        </article>
+        <article class="card plan rv">
+          <h3 class="plan-name">Enterprise · Sovereign</h3>
+          <p class="plan-for">For banks, insurers and government.</p>
+          <ul class="feat"><li>Dedicated SaaS or on-premise</li><li>Unlimited applications</li><li>Auditor portal</li><li>24×7 support with a named contact</li><li>Annual contract or purchase order</li></ul>
+          <a class="btn btn-ghost" href="#partner">Contact Sales</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design partner -->
+  <section class="section" id="partner" aria-labelledby="partner-title">
+    <div class="wrap split">
+      <div class="rv">
+        <p class="eyebrow">Design partners</p>
+        <h2 id="partner-title">Help shape NAUTILYX <span class="dim">from day one.</span></h2>
+        <p class="lead">We're working with three design partners for the January 2027 launch, from SEBI-regulated firms, NBFCs and insurers.</p>
+        <ul class="perks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Run the full loop on your own app with our team beside you.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Get direct input into what we build next.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Your pilot fee is credited against your annual contract.</span></li>
+        </ul>
+      </div>
+      <div class="aura rv">
+        <div class="card form iri" id="partner-off" hidden>
+          <h3>Request design partner access</h3>
+          <p>Our request form opens with our domain. Until then, message us on X and tell us your company and what you want to protect. We reply within two working days.</p>
+          <a class="btn btn-primary" href="https://x.com/Nautilyx" target="_blank" rel="noopener">Message @Nautilyx on X</a>
+          <p class="fine">We use what you send only to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
+        </div>
+        <form class="card form iri" id="partner-form" novalidate>
+          <h3>Request design partner access</h3>
+          <div class="row2">
+            <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required></div>
+            <div class="field"><label for="f-role">Your role</label><input id="f-role" name="role" autocomplete="organization-title" placeholder="CISO, CTO, IT head"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-sector">Sector</label>
+              <select id="f-sector" name="sector"><option>Broker, AMC or depository participant</option><option>Bank or NBFC</option><option>Insurer</option><option>Fintech lender</option><option>Government or PSU</option><option>Startup or SME</option><option>Other</option></select>
+            </div>
+            <div class="field"><label for="f-interest">Interested in</label>
+              <select id="f-interest" name="interest"><option value="The full loop">The full loop</option><option value="WAF">WAF</option><option value="WebScanner">WebScanner</option><option value="Proof">Proof</option><option value="See">See</option><option value="AI Guard">AI Guard</option><option value="Comply">Comply</option><option value="SOC">SOC</option><option value="Data">Data</option><option value="Joining the team">Joining the team</option><option value="Security report">Security report</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="f-msg">What would you fix first?</label><textarea id="f-msg" name="message" placeholder="For example: closing VAPT findings before our next SEBI audit"></textarea></div>
+          <button class="btn btn-primary" type="submit" id="f-submit">Request Access</button>
+          <p class="form-status" id="f-status" role="status"></p>
+          <p class="fine">We use these details only to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#nx-mark"/></svg>NAUTILYX</a>
+        <p class="foot-tag">Find it. Block it. Prove it. Sovereign security, built in India for the world.</p>
+      </div>
+      <div><h4>Products</h4><ul><li><a href="#products">WAF</a></li><li><a href="#products">WebScanner</a></li><li><a href="#products">Proof</a></li><li><a href="#products">See</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#team">Team</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#plans">Plans</a></li><li><a href="#partner">Design partners</a></li><li><a href="https://x.com/Nautilyx" target="_blank" rel="noopener">X · @Nautilyx</a></li></ul></div>
+      <div><h4>Trust</h4><ul><li><a href="security.html">Security</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#proof">Evidence</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 NAUTILYX. All rights reserved.</span><span>Made in India · Your data stays in India</span></div>
+  </div>
+</footer>
+
+<div class="dock glass" id="dock" hidden>
+  <span>Launching Jan 2027</span>
+  <a class="btn btn-primary btn-sm" href="#partner">Become a Partner</a>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  // Site settings. Set formEndpoint to your form service URL (for example Formspree) before launch.
+  const NX = { formEndpoint: "" };
+
+  const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = reduceMQ.matches;
+  const $ = (id) => document.getElementById(id);
+
+  /* ------------------------------------------------------------------ */
+  /* Nautilus shell renderer: logarithmic spiral, chambers, siphuncle    */
+  /* ------------------------------------------------------------------ */
+  const TAU = Math.PI * 2;
+  const K = Math.log(3) / TAU;          // the shell triples in size each whorl
+  const R = (th) => Math.exp(K * th);
+  const BODY = TAU * 0.3;               // the open body chamber
+  const STEP = TAU / 10;                // ten chambers per whorl
+  const SEPTA = [];
+  for (let i = 0; i < 40; i++) { const th = -BODY - i * STEP; if (R(th) < 0.045) break; SEPTA.push(th); }
+
+  const COL = {
+    nacre: ["#FF9EC7", "#7FF0D2", "#9CC3FF", "#FFD58A"],
+    base: "#030506", rim: "rgba(255,255,255,.6)", septum: "rgba(255,255,255,.55)", core: "rgba(255,255,255,.35)",
+    glow: "rgba(127,240,210,.6)", glowSoft: "rgba(127,240,210,.22)", mint: "#7FF0D2",
+    ink: "#F5F5F7", ink2: "#A1A1A6", pillBg: "rgba(0,0,0,.78)", pillLine: "rgba(255,255,255,.16)"
+  };
+  let FONT = getComputedStyle(document.body).fontFamily;
+
+  function createShell(canvas, opts) {
+    const ctx = canvas.getContext("2d");
+    const PHI = opts.phi;
+    let W = 0, H = 0, dpr = 1, geo = null, T = null;
+    const pol = (th, r) => [r * Math.cos(th + PHI), r * Math.sin(th + PHI)];
+    const P = (th, r) => T(pol(th, r));
+    const ctrl = (th) => { const ro = R(th), ri = R(th - TAU); return P(th - STEP * 0.34, ri + (ro - ri) * 0.5); };
+    function arc(path, a, b, off) {
+      const n = Math.max(6, Math.ceil(Math.abs(b - a) / 0.03));
+      for (let i = 1; i <= n; i++) { const th = a + (b - a) * i / n; const p = P(th, R(th + off)); path.lineTo(p[0], p[1]); }
+    }
+    function layout() {
+      const rect = canvas.getBoundingClientRect();
+      W = rect.width; H = rect.height;
+      if (!W || !H) return false;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (let th = -TAU; th <= 0.0001; th += 0.02) { const p = pol(th, R(th)); x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+      const s = Math.min(W * (1 - 2 * opts.pad) / (x1 - x0), H * (1 - 2 * opts.pad) / (y1 - y0));
+      const ox = W / 2 - s * (x0 + x1) / 2, oy = H / 2 - s * (y0 + y1) / 2 + (opts.shiftY || 0) * H;
+      T = (p) => [ox + s * p[0], oy + s * p[1]];
+      geo = build(s);
+      return true;
+    }
+    function build(s) {
+      const sil = new Path2D();
+      let p = P(-TAU, R(-TAU)); sil.moveTo(p[0], p[1]); arc(sil, -TAU, 0, 0); sil.closePath();
+      const chambers = [];
+      {
+        const path = new Path2D(); const a = P(0, R(0)); path.moveTo(a[0], a[1]); arc(path, 0, -BODY, 0);
+        const c = ctrl(-BODY), b = P(-BODY, R(-BODY - TAU)); path.quadraticCurveTo(c[0], c[1], b[0], b[1]);
+        arc(path, -BODY, 0, -TAU); path.closePath();
+        const m = -BODY / 2;
+        chambers.push({ path, body: true, outer: P(m, R(m)), inner: P(m, R(m - TAU)) });
+      }
+      for (let i = 0; i < SEPTA.length - 1; i++) {
+        const t0 = SEPTA[i], t1 = SEPTA[i + 1];
+        const path = new Path2D(); const a = P(t0, R(t0)); path.moveTo(a[0], a[1]); arc(path, t0, t1, 0);
+        let c = ctrl(t1); const b = P(t1, R(t1 - TAU)); path.quadraticCurveTo(c[0], c[1], b[0], b[1]);
+        arc(path, t1, t0, -TAU);
+        c = ctrl(t0); path.quadraticCurveTo(c[0], c[1], a[0], a[1]); path.closePath();
+        const m = (t0 + t1) / 2;
+        chambers.push({ path, body: false, outer: P(m, R(m)), inner: P(m, R(m - TAU)),
+          centroid: P(m - STEP * 0.1, R(m - TAU) + (R(m) - R(m - TAU)) * 0.5), size: (R(m) - R(m - TAU)) * s });
+      }
+      const sep = new Path2D();
+      for (const th of SEPTA) { const a = P(th, R(th)), c = ctrl(th), b = P(th, R(th - TAU)); sep.moveTo(a[0], a[1]); sep.quadraticCurveTo(c[0], c[1], b[0], b[1]); }
+      const last = SEPTA[SEPTA.length - 1];
+      const core = new Path2D(); p = P(last - 2 * TAU, R(last - 2 * TAU)); core.moveTo(p[0], p[1]); arc(core, last - 2 * TAU, last - TAU, 0);
+      const siph = new Path2D(); let first = true;
+      for (let th = -BODY * 0.5; th > last - STEP; th -= STEP / 4) {
+        const ro = R(th), ri = R(th - TAU); const q = P(th, ri + (ro - ri) * 0.38);
+        if (first) { siph.moveTo(q[0], q[1]); first = false; } else siph.lineTo(q[0], q[1]);
+      }
+      return { sil, chambers, sep, core, siph, s };
+    }
+
+    const hl = [1, 0, 0, 0, 0];   // highlight per loop step; step 1 is lit at rest
+    let active = 0;
+
+    function draw(time) {
+      if (!geo) return;
+      const { sil, chambers, sep, core, siph, s } = geo;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const phase = reduce ? 0 : time * 0.00005;
+
+      ctx.save(); ctx.shadowColor = COL.glowSoft; ctx.shadowBlur = Math.max(30, s * 0.16);
+      ctx.fillStyle = COL.base; ctx.fill(sil); ctx.restore();
+
+      chambers.forEach((c, k) => {
+        const f = ((k * 0.37 + phase) % 1 + 1) % 1 * 4;
+        const i0 = Math.floor(f) % 4, i1 = (i0 + 1) % 4;
+        const g = ctx.createLinearGradient(c.outer[0], c.outer[1], c.inner[0], c.inner[1]);
+        g.addColorStop(0, COL.nacre[i0]); g.addColorStop(1, COL.nacre[i1]);
+        let a = c.body ? 0.14 : 0.26;
+        if (opts.mode === "map" && !c.body && k <= opts.labels.length) a = opts.labels[k - 1].live ? 0.4 : 0.08;
+        ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fill(c.path);
+      });
+      ctx.globalAlpha = 1;
+
+      if (opts.mode === "loop") {
+        for (let j = 0; j < 5; j++) {
+          const target = j === active ? 1 : (j < active ? 0.18 : 0);
+          hl[j] = reduce ? target : hl[j] + (target - hl[j]) * 0.08;
+          if (hl[j] < 0.01) continue;
+          const c = chambers[5 - j];
+          ctx.save(); ctx.globalAlpha = hl[j] * 0.7; ctx.shadowColor = COL.glow; ctx.shadowBlur = 34 * hl[j];
+          ctx.fillStyle = COL.glow; ctx.fill(c.path); ctx.restore();
+          ctx.save(); ctx.globalAlpha = hl[j]; ctx.strokeStyle = COL.mint; ctx.lineWidth = Math.max(1.5, s * 0.01);
+          ctx.shadowColor = COL.mint; ctx.shadowBlur = 12; ctx.stroke(c.path); ctx.restore();
+        }
+      }
+
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.strokeStyle = COL.septum; ctx.lineWidth = Math.max(0.8, s * 0.005); ctx.stroke(sep);
+      ctx.strokeStyle = COL.core; ctx.lineWidth = Math.max(0.8, s * 0.004); ctx.stroke(core);
+      ctx.save(); ctx.strokeStyle = COL.rim; ctx.lineWidth = Math.max(1.2, s * 0.007); ctx.shadowColor = COL.glow; ctx.shadowBlur = 16; ctx.stroke(sil); ctx.restore();
+
+      if (opts.mode === "map") {
+        ctx.save(); ctx.setLineDash([5, 6]); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = Math.max(1, s * 0.004);
+        opts.labels.forEach((l, i) => { if (!l.live) ctx.stroke(chambers[i + 1].path); });
+        ctx.restore();
+      }
+
+      ctx.save(); ctx.setLineDash([2, 9]); ctx.lineDashOffset = (reduce || opts.mode === "map") ? 0 : -time * 0.03;
+      ctx.strokeStyle = COL.mint; ctx.shadowColor = COL.mint; ctx.shadowBlur = 8; ctx.globalAlpha = 0.9;
+      ctx.lineWidth = Math.max(1.6, s * 0.011); ctx.stroke(siph); ctx.restore();
+
+      if (opts.mode === "map") {
+        opts.labels.forEach((l, i) => {
+          const c = chambers[i + 1]; if (!c) return;
+          const fs = Math.max(10.5, Math.min(15, c.size * 0.15));
+          ctx.font = `600 ${fs}px ${FONT}`;
+          const w = ctx.measureText(l.text).width + fs * 1.2, h = fs + 10;
+          const x = c.centroid[0] - w / 2, y = c.centroid[1] - h / 2;
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, h / 2); else ctx.rect(x, y, w, h);
+          ctx.fillStyle = COL.pillBg; ctx.fill(); ctx.strokeStyle = l.live ? "rgba(127,240,210,.5)" : COL.pillLine; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = l.live ? COL.ink : COL.ink2; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(l.text, c.centroid[0], c.centroid[1] + 0.5);
+        });
+      }
+    }
+    return { canvas, layout, draw, visible: false, animated: opts.mode === "loop", setActive(i) { active = i; }, get ready() { return !!geo; } };
+  }
+
+  const shells = [
+    createShell($("shell-loop"), { mode: "loop", phi: 2.2, pad: 0.06, shiftY: -0.04 }),
+    createShell($("shell-map"), { mode: "map", phi: 2.2, pad: 0.05, labels: [
+      { text: "Data", live: false }, { text: "SOC", live: false }, { text: "Comply", live: false }, { text: "AI Guard", live: false },
+      { text: "See", live: true }, { text: "Proof", live: true }, { text: "WebScanner", live: true }, { text: "WAF", live: true }
+    ] })
+  ];
+  const loopShell = shells[0];
+
+  let raf = 0;
+  function frame(t) {
+    raf = 0; let any = false;
+    for (const sh of shells) if (sh.visible && sh.ready) { sh.draw(t); if (sh.animated) any = true; }
+    if (any && !reduce) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const ro = new ResizeObserver((es) => { for (const e of es) { const sh = shells.find((x) => x.canvas === e.target); if (sh && sh.layout()) kick(); } });
+  const shellIO = new IntersectionObserver((es) => { for (const e of es) { const sh = shells.find((x) => x.canvas === e.target); if (sh) sh.visible = e.isIntersecting; } kick(); });
+  for (const sh of shells) { sh.layout(); sh.visible = true; ro.observe(sh.canvas); shellIO.observe(sh.canvas); }
+  kick();
+  reduceMQ.addEventListener("change", () => { reduce = reduceMQ.matches; kick(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { FONT = getComputedStyle(document.body).fontFamily; kick(); });
+
+  /* ------------------------------------------------------------------ */
+  /* The loop demo                                                       */
+  /* ------------------------------------------------------------------ */
+  const STEPS = [
+    { label: "See · Website privacy map", title: "4 trackers send form data abroad", detail: "app.example.com → 2 countries", status: "Flagged", tone: "warn", icon: "#i-see" },
+    { label: "WebScanner · Finding NX-0142", title: "SQL injection in POST /api/v2/login", detail: "CVSS 9.8 · found 10:42 IST", status: "Critical", tone: "crit", icon: "#i-find" },
+    { label: "WAF · Virtual patch VP-0142", title: "Patch is live at the edge", detail: "Approved by your CISO · 10:51 IST", status: "Approved", tone: "", icon: "#i-block" },
+    { label: "WebScanner · Re-test", title: "The same attack now fails", detail: "Payload blocked · HTTP 403 · 10:52 IST", status: "Passed", tone: "ok", icon: "#i-retest" },
+    { label: "Proof · Evidence record", title: "Signed and ready for your auditor", detail: "Ed25519 · SHA-256 d043c41e…da9e9742", status: "Signed", tone: "ok", icon: "#i-prove" }
+  ];
+  const tabs = [...document.querySelectorAll('#loop-tabs [role="tab"]')];
+  const live = $("live"), bar = $("live-bar"), playBtn = $("loop-play"), playUse = $("loop-play-use");
+  let active = 0, auto = !reduce, hover = false, heroOn = true, swapT = 0;
+
+  function runBar() {
+    bar.classList.remove("run");
+    if (!auto || reduce) return;
+    void bar.offsetWidth;            // restart the progress animation
+    bar.classList.add("run");
+  }
+  function setStep(i, fromUser) {
+    active = (i + STEPS.length) % STEPS.length;
+    tabs.forEach((t, k) => { const on = k === active; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
+    live.setAttribute("aria-labelledby", tabs[active].id);
+    live.setAttribute("aria-live", fromUser ? "polite" : "off");
+    loopShell.setActive(active); kick(); runBar();
+    const s = STEPS[active];
+    const apply = () => {
+      $("live-use").setAttribute("href", s.icon);
+      $("live-label").textContent = s.label;
+      const pill = $("live-pill"); pill.textContent = s.status;
+      if (s.tone) pill.dataset.tone = s.tone; else delete pill.dataset.tone;
+      $("live-title").textContent = s.title;
+      $("live-detail").textContent = s.detail;
+      live.classList.remove("swap");
+    };
+    clearTimeout(swapT);
+    if (reduce) apply(); else { live.classList.add("swap"); swapT = setTimeout(apply, 200); }
+  }
+  function setAuto(on) {
+    auto = on;
+    playUse.setAttribute("href", on ? "#i-pause" : "#i-play");
+    playBtn.setAttribute("aria-label", on ? "Pause the loop demo" : "Play the loop demo");
+    runBar();
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener("click", () => { setAuto(false); setStep(k, true); });
+    t.addEventListener("keydown", (e) => {
+      let n = null;
+      if (e.key === "ArrowRight") n = active + 1; else if (e.key === "ArrowLeft") n = active - 1;
+      else if (e.key === "Home") n = 0; else if (e.key === "End") n = STEPS.length - 1;
+      if (n === null) return;
+      e.preventDefault(); setAuto(false); setStep(n, true); tabs[active].focus();
+    });
+  });
+  playBtn.addEventListener("click", () => { setAuto(!auto); if (auto) setStep(active + 1, false); });
+  const stage = $("stage");
+  stage.addEventListener("pointerenter", () => { hover = true; });
+  stage.addEventListener("pointerleave", () => { hover = false; });
+  new IntersectionObserver((es) => { heroOn = es[0].isIntersecting; }).observe(stage);
+  setInterval(() => { if (auto && !hover && heroOn && !document.hidden) setStep(active + 1, false); }, 3600);
+  setAuto(auto);
+
+  /* ------------------------------------------------------------------ */
+  /* Turning pearl edges run only while on screen; numbers count up once */
+  /* ------------------------------------------------------------------ */
+  const animIO = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle("is-in", e.isIntersecting); }, { rootMargin: "60px" });
+  document.querySelectorAll(".iri").forEach((n) => animIO.observe(n));
+  const countIO = new IntersectionObserver((es) => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      const n = e.target; countIO.unobserve(n);
+      if (reduce) continue;
+      const end = parseFloat(n.dataset.count), dec = +(n.dataset.dec || 0), suf = n.dataset.suffix || "";
+      const fmt = new Intl.NumberFormat("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      const t0 = performance.now(), dur = 1300;
+      const tick = (t) => {
+        const k = Math.min(1, Math.max(0, (t - t0) / dur));
+        n.textContent = fmt.format(end * (1 - Math.pow(1 - k, 3))) + suf;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach((n) => countIO.observe(n));
+
+  /* ------------------------------------------------------------------ */
+  /* Product cards open a detail sheet                                   */
+  /* ------------------------------------------------------------------ */
+  document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
+    const d = $(b.dataset.open);
+    if (d && typeof d.showModal === "function") d.showModal();
+  }));
+  document.querySelectorAll(".dlg").forEach((d) => {
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    d.querySelector(".dlg-close").addEventListener("click", () => d.close());
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Product tour tabs                                                   */
+  /* ------------------------------------------------------------------ */
+  const ptabs = [...document.querySelectorAll('.tour-tabs [role="tab"]')];
+  function showProduct(i, focus) {
+    ptabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) ptabs[i].focus();
+  }
+  ptabs.forEach((t, k) => {
+    t.addEventListener("click", () => showProduct(k));
+    t.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: ptabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      showProduct((to + ptabs.length) % ptabs.length, true);
+    });
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Nav menu, mobile dock, pointer spotlight on cards                   */
+  /* ------------------------------------------------------------------ */
+  const menuBtn = document.querySelector(".nav-menu"), menu = $("menu");
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
+  }
+  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+
+  const dock = $("dock");
+  let ctaSeen = true, partnerSeen = false;
+  const syncDock = () => { dock.hidden = ctaSeen || partnerSeen; };
+  new IntersectionObserver((es) => { ctaSeen = es[0].isIntersecting || es[0].boundingClientRect.top > 0; syncDock(); }).observe($("hero-cta"));
+  new IntersectionObserver((es) => { partnerSeen = es[0].isIntersecting; syncDock(); }).observe($("partner"));
+
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let pending = null, queued = false;
+    document.addEventListener("pointermove", (e) => {
+      const c = e.target.closest && e.target.closest(".card");
+      if (!c) return;
+      pending = { c, x: e.clientX, y: e.clientY };
+      if (queued) return; queued = true;
+      requestAnimationFrame(() => {
+        queued = false; if (!pending) return;
+        const r = pending.c.getBoundingClientRect();
+        pending.c.style.setProperty("--mx", (pending.x - r.left) + "px");
+        pending.c.style.setProperty("--my", (pending.y - r.top) + "px");
+      });
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Early access + design partner form                                  */
+  /* ------------------------------------------------------------------ */
+  const interest = $("f-interest");
+  document.querySelectorAll("[data-interest]").forEach((a) => a.addEventListener("click", () => { interest.value = a.dataset.interest; }));
+
+  const form = $("partner-form"), status = $("f-status"), submit = $("f-submit");
+  // Until a form service is connected, show the "message us on X" card instead of a form that cannot send.
+  if (!NX.formEndpoint) { const off = $("partner-off"); if (off && form) { form.hidden = true; off.hidden = false; } }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.textContent = ""; delete status.dataset.tone;
+    if (!form.checkValidity()) {
+      const bad = form.querySelector(":invalid");
+      status.dataset.tone = "crit";
+      status.textContent = bad && bad.type === "email" && bad.value ? "Enter a valid work email, like name@company.com." : "Fill in your name, work email and company.";
+      if (bad) bad.focus();
+      return;
+    }
+    if (!NX.formEndpoint) {
+      status.dataset.tone = "warn";
+      status.textContent = "This form isn't connected yet. Add a form endpoint (NX.formEndpoint) before launch.";
+      return;
+    }
+    submit.disabled = true; submit.textContent = "Sending…";
+    try {
+      const res = await fetch(NX.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.dataset.tone = "ok";
+      status.textContent = "Request sent. We'll reply within two working days.";
+    } catch (err) {
+      status.dataset.tone = "crit";
+      status.textContent = "We couldn't send your request. Check your connection and try again.";
+    } finally {
+      submit.disabled = false; submit.textContent = "Request Access";
+    }
+  });
+})();
+</script>
+</body>
+</html>
