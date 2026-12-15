@@ -426,6 +426,7 @@ h1 .ln { display: block; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips span { font: 500 .78rem/1 var(--font-mono); padding: 8px 11px; border-radius: 999px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
 .story-foot { font-size: .8125rem; line-height: 1.5; color: var(--ink-3); }
+.story-foot a { color: var(--ink); text-underline-offset: 3px; }
 .proof-panel { margin: 0; min-width: 0; display: grid; gap: 22px; padding: clamp(18px, 2.4vw, 26px); border-radius: 20px; background: #050506; box-shadow: inset 0 0 0 1px var(--line-2); }
 .proof-panel figcaption b { display: block; font-weight: 600; }
 .proof-panel figcaption span { display: block; margin-top: 4px; font: 500 .75rem/1.45 var(--font-mono); color: var(--ink-3); }
@@ -867,7 +868,7 @@ footer { padding-block: 56px 40px; border-top: 1px solid var(--line); margin-top
             </div>
             <p class="panel-note">WAF B reached its best score only by blocking all 141 safe requests. NAUTILYX WAF blocked one.</p>
           </figure>
-          <p class="story-foot">Top numbers: GoTestWAF 1.1.19 on 11 Oct 2026, with 673 of 675 attacks blocked, all 141 safe requests passed and 100% on API security. Open-source WAF A and B are two widely used open-source WAFs, each at its best setting. Inside the rule engine, a matched attack is blocked in about half a microsecond (micro-benchmark). Full test reports are available on request.</p>
+          <p class="story-foot">Top numbers: GoTestWAF 1.1.19 on 11 Oct 2026, with 673 of 675 attacks blocked, all 141 safe requests passed and 100% on API security. Open-source WAF A and B are two widely used open-source WAFs, each at its best setting. Inside the rule engine, a matched attack is blocked in about half a microsecond (micro-benchmark). Full test reports are available on request. <a href="scorecard.html">See the full scorecard</a>.</p>
         </article>
         </div>
       </dialog>
@@ -897,7 +898,7 @@ footer { padding-block: 56px 40px; border-top: 1px solid var(--line); margin-top
             </div>
             <p class="panel-note">Found: SQL injection 272 of 272, command injection 98 of 126, cross-site scripting 186 of 246, path traversal 26 of 133. Three of the four categories were tuned after we saw the benchmark, so expect lower numbers on applications we have not seen.</p>
           </figure>
-          <p class="story-foot">Checks are built so they cannot change or damage the server they scan. The library holds 413 payloads, filtered by operating system, database and template engine before they are sent. On VAmPI, a public test API, WebScanner found all 18 expected issues and raised none of the 24 expected negatives (27 Oct 2026). WebScanner scans only targets you prove you own.</p>
+          <p class="story-foot">Checks are built so they cannot change or damage the server they scan. The library holds 413 payloads, filtered by operating system, database and template engine before they are sent. On VAmPI, a public test API, WebScanner found all 18 expected issues and raised none of the 24 expected negatives (27 Oct 2026). WebScanner scans only targets you prove you own. <a href="scorecard.html">See the full scorecard, misses included</a>.</p>
         </article>
         </div>
       </dialog>
@@ -1197,7 +1198,7 @@ footer { padding-block: 56px 40px; border-top: 1px solid var(--line); margin-top
       </div>
       <div><h4>Products</h4><ul><li><a href="#products">WAF</a></li><li><a href="#products">WebScanner</a></li><li><a href="#products">Proof</a></li><li><a href="#products">See</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#team">Team</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#plans">Plans</a></li><li><a href="#partner">Design partners</a></li><li><a href="https://x.com/Nautilyx" target="_blank" rel="noopener">X · @Nautilyx</a></li></ul></div>
-      <div><h4>Trust</h4><ul><li><a href="security.html">Security</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#proof">Evidence</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h4>Trust</h4><ul><li><a href="security.html">Security</a></li><li><a href="scorecard.html">Scorecard</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#proof">Evidence</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 NAUTILYX. All rights reserved.</span><span>Made in India · Your data stays in India</span></div>
   </div>
