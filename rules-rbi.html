@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>RBI 2026 security testing rules in plain English · NAUTILYX</title>
+<meta name="description" content="What RBI&#x27;s 2026 Directions ask banks, co-operative banks, NBFCs and payment aggregators to test, how often, and what happens after. Separate numbers for each type of firm, with paragraph numbers.">
+<link rel="canonical" href="https://nautilyx.github.io/rules-rbi.html">
+<meta property="og:title" content="RBI 2026 security testing rules in plain English">
+<meta property="og:description" content="What RBI&#x27;s 2026 Directions ask banks, co-operative banks, NBFCs and payment aggregators to test, how often, and what happens after. Separate numbers for each type of firm, with paragraph numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nautilyx.github.io/rules-rbi.html">
+<meta property="og:site_name" content="NAUTILYX">
+<meta property="og:image" content="https://nautilyx.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NAUTILYX. Find it. Block it. Prove it's fixed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Nautilyx">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Cpath d='M11.2 17.5C7 15 6.4 8 10.6 4.1 15 0 23.5 1.6 27 8.4c3.2 6.3.4 15.6-6 19.1C15.6 30.6 8 30.2 3.5 28' fill='none' stroke='%237FF0D2' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the same OLED-black system as the home page. A long, calm reference page: one statement up top,
+   then plain sections separated by hairlines, with status chips that say what is built and what is planned. */
+:root {
+  color-scheme: dark;
+  --bg: #000000; --card: #0A0A0B; --card-2: #111113; --card-3: #17171A;
+  --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .14); --line-3: rgba(255, 255, 255, .24);
+  --ink: #F5F5F7; --ink-2: #A1A1A6; --ink-3: #86868B;
+  --accent: #9DEBE0; --mint: #7FF0D2;
+  --crit: #FF6B5E; --warn: #FFC15A; --ok: #5EE3A1;
+  --glow: rgba(127, 240, 210, .6);
+  --nacre: linear-gradient(90deg, #FF9EC7, #FFD58A, #7FF0D2, #9CC3FF, #FF9EC7);
+  --glass: rgba(16, 16, 19, .66);
+  --blob-a: rgba(127, 240, 210, .10); --blob-b: rgba(156, 195, 255, .10); --blob-c: rgba(255, 158, 199, .07);
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-ui: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; isolation: isolate; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+a { color: inherit; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+
+.ocean { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ocean span { position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%; will-change: transform; animation: drift 46s ease-in-out infinite alternate; }
+.ocean span:nth-child(1) { background: radial-gradient(closest-side, var(--blob-a), transparent); top: -24vmax; right: -14vmax; }
+.ocean span:nth-child(2) { background: radial-gradient(closest-side, var(--blob-b), transparent); top: 40vh; left: -26vmax; animation-duration: 54s; }
+.ocean span:nth-child(3) { background: radial-gradient(closest-side, var(--blob-c), transparent); bottom: -30vmax; right: 4vmax; animation-duration: 62s; }
+@keyframes drift { to { transform: translate3d(-6vmax, 5vmax, 0) scale(1.1); } }
+
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+.section { padding-block: clamp(48px, 6vw, 88px); }
+.section + .section { border-top: 1px solid var(--line); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 500 .78rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--mint); }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-weight: 600; font-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.4rem); line-height: 1.02; letter-spacing: -0.045em; margin-top: 22px; }
+h2 { font-weight: 600; font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem); line-height: 1.1; letter-spacing: -0.035em; margin-top: 14px; }
+h2 .dim { color: var(--ink-3); }
+h3 { font: 600 1.0625rem/1.35 var(--font-ui); letter-spacing: -0.01em; margin: 0; }
+.lead { font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); color: var(--ink-2); line-height: 1.5; margin-top: 18px; max-width: 62ch; }
+.iri-text { background: var(--nacre); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 9s linear infinite; }
+@keyframes sheen { to { background-position: -200% 0; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; border: 0; cursor: pointer; font: 600 1rem/1 var(--font-ui); text-decoration: none; white-space: nowrap; transition: transform .35s var(--ease), background-color .25s ease; }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn-primary { background: var(--ink); color: #000; }
+.btn-primary:hover { background: #DCDCE0; }
+.btn-ghost { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .09); }
+.btn-sm { min-height: 40px; padding: 0 1rem; font-size: .9375rem; }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 16px; border-radius: 12px; background: var(--ink); color: #000; font-weight: 600; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); box-shadow: inset 0 0 0 1px var(--line-2), inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px -20px rgba(0, 0, 0, .8); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: #111113; } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #111113; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+.nav-wrap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; padding-top: 12px; }
+.nav { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 999px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 1rem/1 var(--font-display); letter-spacing: .2em; min-height: 44px; }
+.brand svg { width: 28px; height: 28px; flex: none; color: var(--mint); }
+.nav-links { display: flex; gap: 2px; list-style: none; margin: 0 auto; padding: 0; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: .9375rem; transition: color .2s, background-color .2s; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); background: rgba(255, 255, 255, .07); }
+.nav-menu { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; align-items: center; justify-content: center; color: var(--ink); background: transparent; }
+.nav-menu svg { width: 22px; height: 22px; }
+.menu { margin-top: 8px; border-radius: 26px; padding: 8px; display: grid; gap: 2px; animation: drop .35s var(--ease); }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+.menu a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 18px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.menu a:hover { background: rgba(255, 255, 255, .07); }
+.menu .btn { margin-top: 6px; color: #000; }
+@media (max-width: 900px) { .nav-links { display: none; } .nav-menu { display: inline-flex; } .nav { justify-content: space-between; } .nav-cta { margin-left: auto; } }
+@media (max-width: 520px) { .nav-cta { display: none; } }
+
+/* Hero */
+.top { position: relative; padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5vw, 72px); }
+.top::before {
+  content: ""; position: absolute; inset: -80px 0 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 40% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 40% 30%, #000 20%, transparent 75%);
+}
+.top .wrap { position: relative; }
+.top .wrap > * { animation: up 1s var(--ease) both; }
+.top .wrap > :nth-child(2) { animation-delay: .08s; }
+.top .wrap > :nth-child(3) { animation-delay: .16s; }
+.top .wrap > :nth-child(4) { animation-delay: .24s; }
+@keyframes up { from { transform: translateY(20px); } }
+.pillars { display: grid; gap: 0; margin-top: 44px; border-top: 1px solid var(--line-2); }
+.pillar { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.pillar svg { width: 20px; height: 20px; color: var(--mint); margin-top: 2px; }
+.pillar b { display: block; font-weight: 600; }
+.pillar span { font-size: .9375rem; color: var(--ink-3); }
+@media (min-width: 860px) {
+  .pillars { grid-template-columns: repeat(4, 1fr); }
+  .pillar { border-bottom: 0; padding: 22px 22px 6px 0; }
+  .pillar + .pillar { padding-left: 22px; border-left: 1px solid var(--line); }
+}
+
+/* Two-column section: heading left, content right */
+.row { display: grid; gap: 28px 64px; align-items: start; }
+@media (min-width: 980px) { .row { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); } }
+.row > * { min-width: 0; }
+.row-head .lead { font-size: 1rem; }
+
+/* Cards */
+.card { position: relative; isolation: isolate; overflow: hidden; min-width: 0; background: var(--card); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line); transition: transform .5s var(--ease), box-shadow .3s ease, background-color .3s ease; }
+.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 3; pointer-events: none; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .3), rgba(255, 255, 255, .06) 30%, transparent 55%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .4s ease; }
+.card > * { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line-2); background: var(--card-2); }
+  .card:hover::before { opacity: 1; }
+}
+.iri { border: 1px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, conic-gradient(from var(--ang), #FF9EC7, #FFD58A, #7FF0D2, #9CC3FF, #FF9EC7) border-box; box-shadow: 0 40px 100px -50px var(--glow); }
+.iri.is-in { animation: turn 8s linear infinite; }
+@keyframes turn { to { --ang: 360deg; } }
+.duo { display: grid; gap: 16px; }
+@media (min-width: 640px) { .duo { grid-template-columns: 1fr 1fr; } }
+.box { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.box p { color: var(--ink-2); font-size: .975rem; }
+.box .feat { margin-top: 6px; }
+.feat { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.feat li { position: relative; padding-left: 20px; color: var(--ink-2); font-size: .975rem; }
+.feat li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 2px; background: rgba(127, 240, 210, .7); }
+
+/* Plain list items */
+.items { display: grid; gap: 0 36px; }
+@media (min-width: 680px) { .items { grid-template-columns: 1fr 1fr; } }
+.item { padding: 22px 0 24px; border-top: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.item p { color: var(--ink-2); font-size: .975rem; }
+.item-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.chip { --tone: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; font: 500 .72rem/1 var(--font-mono); letter-spacing: .03em; padding: 6px 9px; border-radius: 999px; color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, transparent); white-space: nowrap; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip[data-tone="ok"] { --tone: var(--ok); }
+.chip[data-tone="warn"] { --tone: var(--warn); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tools span { font: 500 .78rem/1 var(--font-mono); padding: 8px 11px; border-radius: 999px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+
+/* Evidence snippet */
+.snip { padding: 22px; font: 500 .8125rem/1.6 var(--font-mono); }
+.snip dl { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+.snip dt { color: var(--ink-3); }
+.snip dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.snip .ok { color: var(--ok); }
+@media (max-width: 460px) { .snip dl { grid-template-columns: 1fr; gap: 2px; } .snip dd { margin-bottom: 8px; } }
+
+/* Compliance table */
+.ctab { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line-2); }
+.ctab th { text-align: left; font: 500 .72rem/1.2 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); padding: 14px 16px 12px 0; border-bottom: 1px solid var(--line); }
+.ctab td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); font-size: .975rem; }
+.ctab td:first-child { color: var(--ink); font-weight: 600; width: 34%; }
+.ctab td:nth-child(2) { width: 22%; }
+.ctab td span.sub { display: block; font-weight: 400; color: var(--ink-3); font-size: .875rem; margin-top: 2px; }
+@media (max-width: 700px) {
+  .ctab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ctab, .ctab tbody, .ctab tr, .ctab td { display: block; width: auto !important; }
+  .ctab tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .ctab td { border: 0; padding: 0; }
+  .ctab td + td { margin-top: 8px; }
+}
+.note { margin-top: 16px; font-size: .875rem; color: var(--ink-3); }
+
+/* Report CTA */
+.report { padding: clamp(24px, 4vw, 44px); display: grid; gap: 22px; align-items: center; border-radius: 30px; }
+@media (min-width: 860px) { .report { grid-template-columns: 1.4fr auto; } }
+.report p { color: var(--ink-2); margin-top: 10px; max-width: 60ch; }
+
+footer { padding-block: 48px 40px; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.foot nav a { color: var(--ink-2); text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+.foot nav a:hover { color: var(--ink); }
+.legal { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: .8125rem; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Rules pages */
+.updated { margin-top: 22px; font: 500 .78rem/1.3 var(--font-mono); letter-spacing: .04em; color: var(--ink-3); }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.switch a { font: 500 .8125rem/1 var(--font-mono); padding: 10px 14px; border-radius: 999px; color: var(--ink-2); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line-2); }
+.switch a:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.switch a[aria-current="page"] { color: #000; background: var(--mint); box-shadow: none; }
+.ref { display: block; margin-top: 4px; font: 500 .75rem/1.4 var(--font-mono); color: var(--ink-3); }
+.ctab.wide td:first-child { width: 28%; }
+.ctab.wide td:nth-child(2) { width: auto; }
+.ctab.wide td:nth-child(3) { width: 26%; }
+.src { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+.src li { color: var(--ink-2); font-size: .9375rem; overflow-wrap: anywhere; }
+.src a { color: var(--ink); text-underline-offset: 3px; }
+.fit { display: grid; gap: 16px; margin-top: 36px; }
+@media (min-width: 760px) { .fit { grid-template-columns: 1fr 1fr; } }
+.item ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); font-size: .975rem; display: grid; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="ocean" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="nx-mark" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M11.2 17.5 L10.4 17.1 L9.8 16.6 L9.1 16.0 L8.6 15.3 L8.1 14.5 L7.7 13.6 L7.4 12.7 L7.3 11.8 L7.2 10.8 L7.3 9.7 L7.5 8.7 L7.9 7.7 L8.3 6.7 L8.9 5.8 L9.7 4.9 L10.6 4.1 L11.5 3.5 L12.6 2.9 L13.8 2.4 L15.0 2.2 L16.3 2.0 L17.6 2.0 L19.0 2.2 L20.3 2.6 L21.6 3.1 L22.9 3.9 L24.1 4.8 L25.2 5.8 L26.1 7.0 L27.0 8.4 L27.6 9.9 L28.1 11.4 L28.4 13.1 L28.5 14.8 L28.3 16.6 L28.0 18.4 L27.4 20.1 L26.5 21.8 L25.5 23.4 L24.2 24.9 L22.7 26.3 L21.0 27.5 L19.1 28.5 L17.1 29.2 L15.0 29.7 L12.7 30.0 L10.4 29.9 L8.1 29.6 L5.8 29.0 L3.5 28.0 Z"/>
+        <path vector-effect="non-scaling-stroke" stroke-width="1.3" d="M15.0 11.1 L15.4 11.1 L15.8 11.3 L16.1 11.5 L16.4 11.9 L16.5 12.3 L16.5 12.8 L16.3 13.2 L16.0 13.7 L15.6 14.0 L15.0 14.2 L14.4 14.2 L13.8 14.0 L13.3 13.7 L12.9 13.4 L12.6 12.7 L12.4 12.0 L12.5 11.1 L12.8 10.3 L13.4 9.6 L14.2 9.1 L15.2 8.9 L16.2 8.9 L17.3 9.3 L18.2 10.0 L19.0 11.0 L19.4 12.2 L19.5 13.6 L19.1 15.0 L18.2 16.3 L17.0 17.3 L15.4 18.0 L13.6 18.2 L11.2 17.5"/>
+        <path vector-effect="non-scaling-stroke" stroke-width="1.1" d="M28.3 16.6 Q24.3 13.2 19.4 13.7 M27.0 8.4 Q22.2 8.0 19.0 11.0 M21.6 3.1 Q18.0 5.4 17.2 9.2 M15.0 2.2 Q13.6 5.7 15.0 8.9 M9.7 4.9 Q10.5 8.2 13.2 9.8 M7.3 9.7 Q9.6 11.7 12.4 11.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 6v8M16 6v8M4 10v4a8 8 0 0 0 16 0v-4"/></g></symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 12.4l2.2 2.2L15.5 10"/></g></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6"/><path d="M20 4v4.6h-4.6"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.4"/><path d="M4 20v-4.6h4.6"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap">
+  <div class="wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="NAUTILYX home"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#nx-mark"/></svg>NAUTILYX</a>
+      <ul class="nav-links">
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="index.html#proof">Proof</a></li>
+        <li><a href="index.html#roadmap">Roadmap</a></li>
+        <li><a href="index.html#team">Team</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="index.html#plans">Plans</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="index.html#partner">Become a Design Partner</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </nav>
+    <div class="menu glass" id="menu" hidden>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#proof">Proof</a>
+      <a href="index.html#roadmap">Roadmap</a>
+      <a href="index.html#team">Team</a>
+      <a href="security.html">Security</a>
+      <a href="index.html#plans">Plans</a>
+      <a class="btn btn-primary" href="index.html#partner">Become a Design Partner</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="top" aria-labelledby="top-title">
+    <div class="wrap">
+      <p class="eyebrow">Rules in plain English · RBI</p>
+      <h1 id="top-title">RBI 2026 Directions: <span class="iri-text">it depends who you are.</span></h1>
+      <p class="lead">On 31 July 2026 RBI issued one set of cybersecurity Directions for each type of regulated firm. The testing rules are similar but not the same. This page keeps them apart, with the paragraph for each point.</p>
+      <p class="updated">Read against the regulator's own text on 16 December 2026</p>
+      <nav class="switch" aria-label="Rules by regulator"><a href="rules-sebi.html">SEBI · brokers and market firms</a><a href="rules-rbi.html" aria-current="page">RBI · banks, NBFCs, payment firms</a><a href="rules-irdai.html">IRDAI · insurers and intermediaries</a></nav>
+      <div class="pillars"><div class="pillar"><svg aria-hidden="true"><use href="#i-loop"/></svg><div><b>6 and 12 months</b><span>For banks and larger NBFCs, on critical and customer-facing systems</span></div></div><div class="pillar"><svg aria-hidden="true"><use href="#i-hand"/></svg><div><b>No fixed days to close</b><span>RBI says time-bound, not a number</span></div></div><div class="pillar"><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Closure goes to the board</b><span>Every quarter, for banks</span></div></div><div class="pillar"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>Payment firms differ</b><span>Yearly, for every application</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="who" aria-labelledby="who-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">Scope</p>
+        <h2 id="who-title">Which Directions apply to you</h2>
+        <p class="lead">Each type of firm has its own text. Within some of them, size changes the duty.</p>
+      </div>
+      <div style="margin-top:36px">
+        <table class="ctab wide">
+          <thead><tr><th scope="col">Type of firm</th><th scope="col">What applies</th><th scope="col">Where</th></tr></thead>
+          <tbody>
+            <tr><td>Commercial banks</td><td>The full testing rules below.</td><td>Commercial Banks Directions, 2026</td></tr>
+            <tr><td>Small finance banks and payments banks</td><td>The full testing rules below. Paragraph numbers are one lower than for commercial banks.</td><td>SFB Directions; Payments Banks Directions</td></tr>
+            <tr><td>Urban co-operative banks</td><td>Banks are placed in Levels I to IV by how digital and connected they are. The fixed testing rules sit in the Level II chapter, so they apply to Levels II, III and IV.</td><td>UCB Directions, para 4 and Chapter IV</td></tr>
+            <tr><td>NBFCs, middle layer and above</td><td>The full testing rules below.</td><td>NBFC Directions, Chapter V</td></tr>
+            <tr><td>NBFCs, base layer</td><td>A vulnerability management process, with no fixed test frequency.</td><td>NBFC Directions, para 23</td></tr>
+            <tr><td>Payment aggregators</td><td>Separate Master Directions for non-bank payment system operators, dated 5 Nov 2026.</td><td>Non-bank PSO Master Directions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="when" aria-labelledby="when-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">Frequency</p>
+        <h2 id="when-title">How often</h2>
+        <p class="lead">In every row the fixed frequency covers critical systems and customer-facing systems, not every system. Other systems are tested on a risk basis.</p>
+      </div>
+      <div style="margin-top:36px">
+        <table class="ctab wide">
+          <thead><tr><th scope="col">Type of firm</th><th scope="col">Vulnerability assessment and penetration test</th><th scope="col">Where</th></tr></thead>
+          <tbody>
+            <tr><td>Commercial banks</td><td>Assessment at least once every 6 months. Penetration test at least once in 12 months.</td><td>Para 151</td></tr>
+            <tr><td>Small finance banks, payments banks</td><td>The same.</td><td>Para 150</td></tr>
+            <tr><td>Urban co-operative banks, Level II to IV</td><td>Assessment at least every 6 months for critical applications and those in the DMZ. Penetration test at least once a year.</td><td>Para 116</td></tr>
+            <tr><td>NBFCs, middle layer and above</td><td>Assessment at least once every 6 months. Penetration test at least once in 12 months.</td><td>Para 121</td></tr>
+            <tr><td>NBFCs, base layer</td><td>No fixed frequency.</td><td>Para 23</td></tr>
+            <tr><td>Payment aggregators</td><td>Security testing of all applications at least once a year, in authenticated mode: source code review, assessment and penetration test.</td><td>Para 18(a)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Credit-card issuing NBFCs have extra Directions for their payment apps: assessment at least half-yearly and penetration test at least yearly, and again for any new or majorly changed application.</p>
+    </div>
+  </section>
+
+  <section class="section" id="what" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">Scope of testing</p>
+        <h2 id="what-title">What must be tested, and when in the lifecycle</h2>
+      </div>
+      <div class="items" style="margin-top:36px">
+        <div class="item"><h3>Banks</h3><p>Critical and internet-facing systems, and by name web and mobile applications, servers and network components. Application security assessments must go beyond the OWASP top 10.<span class="ref">Commercial banks paras 85, 149, 150</span></p></div>
+        <div class="item"><h3>Before, after and on change</h3><p>For banks and NBFCs, testing is also required before a system is implemented, after it is implemented and after changes. After go-live it must be done on production unless that is unavoidable.<span class="ref">Commercial banks paras 150, 152; NBFC paras 121, 124</span></p></div>
+        <div class="item"><h3>Co-operative banks</h3><p>Application security testing of web and mobile apps before going live and after every major change. A bank on a shared core banking provider must get it tested through the provider.<span class="ref">UCB paras 115, 117</span></p></div>
+        <div class="item"><h3>Payment aggregators</h3><p>No new or redeployed service for critical functions without a security audit that includes assessment and penetration testing, and fixing what it finds.<span class="ref">Para 18(d)</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="after" aria-labelledby="after-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">The clock</p>
+        <h2 id="after-title">After the test</h2>
+        <p class="lead">RBI gives no number of days for fixing a finding. It asks for something harder to show: that findings are fixed on time and do not come back.</p>
+      </div>
+      <div class="items" style="margin-top:36px">
+        <div class="item"><h3>Banks and NBFCs</h3><p>Fix findings in a time-bound way and make sure known vulnerabilities do not happen again.<span class="ref">Commercial banks para 153; NBFC para 125</span></p></div>
+        <div class="item"><h3>Co-operative banks</h3><p>Fix promptly, under the bank's own risk treatment framework.<span class="ref">UCB para 118</span></p></div>
+        <div class="item"><h3>Payment aggregators</h3><p>Fix in a time-bound way. A finding that comes back must go to the board sub-committee with an analysis. In the yearly system audit, each open observation needs action within 3 months at most.<span class="ref">Paras 18(c), 41</span></p></div>
+        <div class="item"><h3>Who sees closure</h3><p>For banks, closure status goes to the board's IT Strategy Committee and the Information Security Committee at least every quarter. For the largest co-operative banks (Level IV), the Audit Committee of the Board must see that open issues are closed on time.<span class="ref">Commercial banks paras 160, 161; UCB para 179</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="people" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">People and records</p>
+        <h2 id="people-title">Who may test, and what to keep</h2>
+      </div>
+      <div class="items" style="margin-top:36px">
+        <div class="item"><h3>Banks and NBFCs</h3><p>Trained and independent information security experts or auditors. The Directions do not say the tester must be CERT-In empanelled. If one is used, CERT-In's audit guidelines apply.<span class="ref">Commercial banks paras 155, 159; NBFC para 122</span></p></div>
+        <div class="item"><h3>Co-operative banks</h3><p>Penetration tests of public-facing systems and other critical applications by professionally qualified teams.<span class="ref">UCB para 119</span></p></div>
+        <div class="item"><h3>A written approach</h3><p>Banks and NBFCs must document how they test: scope, coverage and the scoring method.<span class="ref">Commercial banks para 154; NBFC para 126</span></p></div>
+        <div class="item"><h3>Payment aggregators</h3><p>Audit logs must be kept for at least five years.<span class="ref">Para 27(e)</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="enforce" aria-labelledby="enforce-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">Enforcement</p>
+        <h2 id="enforce-title">What has been enforced so far</h2>
+      </div>
+      <div class="items" style="margin-top:36px">
+        <div class="item"><h3>A missed test on a mobile app</h3><p>In July 2025 RBI penalised an urban co-operative bank Rs 3 lakh. One of the two charges was that it had not done the assessment and penetration test of its internet-facing mobile application at the set frequency. The order cited the older framework.<span class="ref">RBI press release of 17 Jul 2025</span></p></div>
+        <div class="item"><h3>Under the 2026 Directions</h3><p>We found no penalty yet that cites the July 2026 Directions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fit" aria-labelledby="fit-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">NAUTILYX</p>
+        <h2 id="fit-title">Where we fit, and where we do not</h2>
+      </div>
+      <div class="fit">
+        <article class="card box"><h3>Where NAUTILYX helps</h3><ul class="feat"><li>Testing between the six-monthly assessments, and before and after each change.</li><li>Re-testing every fix, which is how you show a known vulnerability did not come back.</li><li>A WAF that can block a finding while the code fix is being written, after a person approves the rule.</li><li>From January 2027: a signed before-and-after record for each fix, for the quarterly closure report to your committees.</li></ul></article>
+        <article class="card box"><h3>Where it does not</h3><ul class="feat"><li>The Directions ask for independent testers and do not define the word. Whether a tool run by your own team counts toward the periodic test is for you and your auditor to settle.</li><li>We do not report to RBI or to your board for you.</li><li>We are not a CERT-In empanelled auditor, and nothing here replaces one.</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources" aria-labelledby="sources-title">
+    <div class="wrap">
+      <div class="row-head">
+        <p class="eyebrow">Sources</p>
+        <h2 id="sources-title">Read it yourself</h2>
+        <p class="lead">This page is a reading aid, not legal advice. Rules change, so open the regulator's text before you rely on a number here.</p>
+      </div>
+      <ul class="src">
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13643" rel="noopener">Commercial Banks Directions, 2026</a></li>
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13634" rel="noopener">Small Finance Banks Directions, 2026</a></li>
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13625" rel="noopener">Payments Banks Directions, 2026</a></li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13616" rel="noopener">Urban Co-operative Banks Directions, 2026</a></li>
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13592" rel="noopener">Non-Banking Financial Companies Directions, 2026</a></li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13751" rel="noopener">Master Directions for non-bank payment system operators, 5 Nov 2026</a></li>
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/PressRelease/PDFs/PR732.pdf" rel="noopener">RBI press release of 17 Jul 2025</a></li>
+      </ul>
+      <p class="note">What we did not check: We did not read the Directions for regional rural banks, local area banks, rural co-operative banks or all-India financial institutions. Three of the Directions are marked as updated on 1 October 2026, and we did not check what changed. We found no fixed frequency for Level I co-operative banks.</p>
+    </div>
+  </section>
+
+  <section class="section" id="talk" aria-labelledby="talk-title">
+    <div class="wrap">
+      <div class="card report iri">
+        <div>
+          <p class="eyebrow">Design partners</p>
+          <h2 id="talk-title">See a fix tested again and signed</h2>
+          <p>We are taking a small number of design partners before our January 2027 launch. Every test result we have is public, misses included, on our <a href="scorecard.html">scorecard</a>.</p>
+        </div>
+        <a class="btn btn-primary" href="index.html#partner">Talk to the Founder <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#nx-mark"/></svg>NAUTILYX</a>
+      <nav aria-label="Footer">
+        <a href="index.html#products">Products</a>
+        <a href="index.html#team">Team</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="index.html#coverage">Coverage</a>
+        <a href="index.html#partner">Design partners</a>
+        <a href="scorecard.html">Scorecard</a>
+        <a href="rules-sebi.html" aria-current="page">Rules</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+    <div class="legal"><span>© 2026 NAUTILYX. All rights reserved.</span><span>Made in India · Your data stays in India</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const menuBtn = document.querySelector(".nav-menu"), menu = document.getElementById("menu");
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
+  }
+  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+
+  // Turning pearl edges run only while on screen
+  const io = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle("is-in", e.isIntersecting); }, { rootMargin: "60px" });
+  document.querySelectorAll(".iri").forEach((n) => io.observe(n));
+
+  // Soft light that follows the pointer on cards
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let pending = null, queued = false;
+    document.addEventListener("pointermove", (e) => {
+      const c = e.target.closest && e.target.closest(".card");
+      if (!c) return;
+      pending = { c, x: e.clientX, y: e.clientY };
+      if (queued) return; queued = true;
+      requestAnimationFrame(() => {
+        queued = false; if (!pending) return;
+        const r = pending.c.getBoundingClientRect();
+        pending.c.style.setProperty("--mx", (pending.x - r.left) + "px");
+        pending.c.style.setProperty("--my", (pending.y - r.top) + "px");
+      });
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
